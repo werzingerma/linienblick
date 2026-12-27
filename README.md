@@ -4,7 +4,7 @@
 <h1 align="center">Linienblick</h1>
 <p align="center">
   <strong>U-Bahn und Tram in Nürnberg und Fürth auf einer interaktiven 3D-Karte</strong><br>
-  Wann musst du los? Wie viel Zeit bleibt zum Umsteigen? Und bringt es etwas, zur Bahn zu rennen?
+  Sieh nach, wann deine Bahn kommt und ob du den Anschluss noch schaffst.
 </p>
 <p align="center">
   <a href="#funktionen">Funktionen</a> ·
@@ -17,39 +17,42 @@
 
 ![Die U1 an der Lorenzkirche mit Abfahrten in beide Richtungen und den Linien U2 und U3 am Nürnberger Hauptbahnhof](docs/screenshots/lorenzkirche.jpg)
 
-Linienblick zeigt die **U1, U2 und U3** sowie die **Tramlinien 4, 5, 6, 7, 8, 10 und 11**. Die Abfahrtsprognosen kommen von der VAG. Wo sich ein Fahrzeug zwischen zwei Halten befindet, schätzt die Karte anhand der Fahrzeiten. Fehlt eine Prognose, verwendet sie die Fahrplanzeit.
+Auf der Karte siehst du die **U1, U2 und U3** sowie die **Tramlinien 4, 5, 6, 7, 8, 10 und 11**. Die VAG liefert die voraussichtlichen Abfahrtszeiten. Daraus schätzt Linienblick, wo die Bahnen gerade sind. Fehlen aktuelle Angaben, rechnet die App mit dem Fahrplan.
 
 ## Funktionen
 
-### Lohnt sich der Sprint zur U1?
+### Lohnt es sich, zur U1 zu rennen?
 
-Von **Fürth Rathaus zum Tiergarten** geht es mit der U1 bis Nürnberg Hbf und weiter mit der Tram 5. Im Beispiel unten erreichst du mit beiden U1-Fahrten (**19:02 Uhr** und **19:12 Uhr**) dieselbe Tram um **19:42 Uhr**. Du kannst also bis **19:07 Uhr** bleiben, fünf Minuten zur U-Bahn gehen und kommst trotzdem gegen **20 Uhr** an.
+Du willst vom Fürther Rathaus zum Tiergarten. Die U1 um **19:02 Uhr** schaffst du nur, wenn du dich beeilst. Die nächste fährt zehn Minuten später.
+
+Am Nürnberger Hauptbahnhof steigst du in beiden Fällen in dieselbe Tram 5 um. Die fährt erst um **19:42 Uhr**. Du kannst also in Ruhe zur U-Bahn gehen und bist trotzdem gegen **20 Uhr** am Ziel.
 
 <p align="center">
   <a href="docs/screenshots/mein-weg.jpg"><img src="docs/screenshots/mein-weg.jpg" width="32%" alt="Mein Weg empfiehlt, um 19:07 Uhr loszugehen. Nach dem Umstieg bleiben acht Minuten Puffer."></a>
   <a href="docs/screenshots/mitfahrt.jpg"><img src="docs/screenshots/mitfahrt.jpg" width="32%" alt="Mitfahrt in der Tram 5 Richtung Tiergarten am Celtisplatz mit den nächsten beiden Halten"></a>
   <a href="docs/screenshots/anschluesse.jpg"><img src="docs/screenshots/anschluesse.jpg" width="32%" alt="Anschlussprüfung am Nürnberger Hauptbahnhof mit vier Minuten Umsteigezeit"></a>
   <br>
-  <em>Mein Weg · Mitfahrt · Anschlüsse</em> — Zum Vergrößern Bild antippen.
+  <em>Mein Weg · Mitfahrt · Anschlüsse</em><br>Tippe auf ein Bild, um es zu vergrößern.
 </p>
 
-| Im Alltag | So geht’s |
+| Funktion | So geht’s |
 | --- | --- |
-| **Wann muss ich los?** | Speichere Hin- und Rückweg mit Gehzeiten und optionaler Zielzeit. **Mein Weg** vergleicht zwei Gehtempi und zeigt, was 5, 10 oder 15 Minuten späteres Losgehen ausmacht. |
-| **Was fährt gleich?** | Tippe einen Halt an. **Alle Abfahrten** zeigt die nächsten 30 Minuten mit Gleis, Planzeit und Prognose. **Hinweise** listet Änderungen, **Bahnhof** zeigt Ausstattung und Aufzugsstandorte. |
-| **Wo ist meine Bahn?** | Tippe ein Fahrzeug auf der Karte oder im Linienband an. Die **Mitfahrt** folgt der Bahn und zeigt die nächsten Halte mit Uhrzeiten. |
-| **Schaffe ich den Anschluss?** | Wähle unter **Anschlüsse** einen kommenden Halt und deine Umsteigezeit. Der Puffer zeigt, wie viel Zeit nach dem Fußweg bleibt. Du kannst auch nach Bus, S-Bahn oder Regionalzug filtern. |
-| **Was, wenn sich etwas ändert?** | Aktiviere den **Verspätungsalarm** für deinen Weg. Mit [Hintergrund-Push](#persönliche-alarme-einrichten) bekommst du auch bei geschlossener Karte Hinweise auf Ausfälle, verpasste Anschlüsse und spätere Ankünfte. |
+| **Mein Weg** | Speichere deinen Hin- und Rückweg und gib an, wie lange du zu Fuß brauchst. Du siehst, ob sich schnelleres Gehen lohnt und wann du ankommst, wenn du 5, 10 oder 15 Minuten später losgehst. |
+| **Alle Abfahrten** | Tippe eine Haltestelle an. Für die nächsten 30 Minuten siehst du, was von welchem Gleis oder Steig abfährt und wie viel Verspätung die Bahn hat. |
+| **Hinweise und Bahnhof** | Unter **Hinweise** findest du zum Beispiel Baustellenmeldungen. Unter **Bahnhof** kannst du nachsehen, wo die Aufzüge sind. |
+| **Mitfahrt** | Tippe eine Bahn auf der Karte oder unten im Linienverlauf an. Die Karte folgt der Bahn und zeigt dir, wann sie die nächsten Haltestellen erreicht. |
+| **Anschlüsse** | Wähle aus, wo du umsteigst und wie lange du dafür brauchst. Dann siehst du, wie viele Minuten dir danach noch bleiben. Du kannst auch gezielt nach Bussen, S-Bahnen oder Regionalzügen suchen. |
+| **[Verspätungsalarm](#persönliche-alarme-einrichten)** | Lass dich benachrichtigen, wenn deine Bahn ausfällt, du den Anschluss voraussichtlich verpasst oder später ankommst. |
 
-**Mein Weg** vergleicht Fahrten auf deiner gespeicherten Strecke, direkt oder mit einem Umstieg an derselben Haltestelle. Alternative Routen und deinen GPS-Standort bezieht die Berechnung nicht ein.
+Unter **Mein Weg** legst du die Strecke selbst fest. Du kannst direkt fahren oder einmal an derselben Haltestelle umsteigen. Die App vergleicht die Fahrten auf dieser Strecke. Sie sucht keine anderen Routen und braucht keinen Zugriff auf deinen Standort.
 
-Linienblick ist ein unabhängiges Projekt. Die Screenshots zeigen einzelne Fahrten zu unterschiedlichen Zeitpunkten.
+Linienblick ist ein unabhängiges Projekt. Die Screenshots stammen von verschiedenen Fahrten.
 
 [Fahrtdaten und Kartenlizenzen](frontend/README.md#daten-und-grenzen) · [VAG Nürnberg](https://opendata.vag.de/dataset/api-echtzeitauskunft) · © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright) · [Bayerische Vermessungsverwaltung](https://www.geodaten.bayern.de/)
 
 ## Lokal mit Docker Compose starten
 
-Voraussetzung ist Docker mit Compose v2 und Linux-Containern. Unter Windows genügt beispielsweise ein laufendes Docker Desktop im Linux-Modus. Wenn du das Repository schon geklont hast, starte direkt im Verzeichnis der [compose.yaml](compose.yaml) mit dem dritten Befehl.
+Du brauchst Docker mit Compose v2 und Linux-Containern. Unter Windows reicht Docker Desktop im Linux-Modus. Hast du das Projekt schon auf deinem Rechner, öffne den Ordner mit der [compose.yaml](compose.yaml) und überspringe die ersten beiden Befehle.
 
 ```sh
 git clone https://github.com/werzingerma/linienblick.git
@@ -58,44 +61,63 @@ docker compose up -d --build --wait
 docker compose ps
 ```
 
-Öffne **[Linienblick auf localhost:8080](http://localhost:8080)** in einem Browser mit WebGL 2.
+Öffne **[localhost:8080](http://localhost:8080)** in einem Browser mit WebGL 2.
 
-Für den lokalen Start brauchst du weder eine `.env`-Datei noch eine lokale Installation von Node.js oder PostgreSQL. Beim ersten Start werden das Datenbankkennwort und die Web-Push-Schlüssel automatisch erzeugt. Der Hilfscontainer `init-key` beendet sich danach regulär. Die API benötigt Zugriff auf die VAG, der Worker auf den jeweiligen Push-Dienst.
+Node.js und PostgreSQL laufen in den Containern. Eine `.env` brauchst du dafür nicht. Beim ersten Start legt Linienblick das Datenbankpasswort und die Schlüssel für Web Push an. Dass sich `init-key` danach beendet, ist normal.
+
+Der Server muss die VAG und für Benachrichtigungen auch den Push-Dienst des Browsers erreichen können.
 
 | Aufgabe | Befehl |
 | --- | --- |
-| Logausgabe | `docker compose logs -f api worker` |
-| Beenden, Daten behalten | `docker compose down` |
+| Logs ansehen | `docker compose logs -f api worker` |
+| Stoppen und Daten behalten | `docker compose down` |
 | Nach einer Änderung neu bauen | `docker compose up -d --build --wait` |
 | Andere Ports einstellen | [.env.example](.env.example) als `.env` kopieren, Ports ändern und erneut starten |
 
 ## Persönliche Alarme einrichten
 
-1. **Mein Weg** öffnen, Start, Ziel und bei Bedarf den Umstieg wählen. Gehzeiten eintragen, einen Grenzwert unter **Verspätungsalarm** wählen und speichern.
-2. Auf den Alarm oben im Dialog tippen und **Hintergrund-Push aktivieren** wählen. Die Browserfreigabe bestätigen. Für die andere Richtung separat wiederholen.
-3. Mit Zielzeit arbeitet der Server täglich in den 90 Minuten vor dieser Uhrzeit in Nürnberg. Ohne Zielzeit gilt die Freigabe einmalig für 90 Minuten. Ein Klick auf eine Meldung öffnet den passenden Weg.
-4. Über **Hintergrund-Push ausschalten** abmelden. Beim Ändern der Strecke, Löschen oder Ausschalten des Alarms wird das bisherige Abo für diese Richtung ebenfalls entfernt. Nach einer Streckenänderung Push bei Bedarf wieder aktivieren.
+1. Öffne **Mein Weg**. Wähle Start, Ziel und bei Bedarf den Umstieg. Trag deine Gehzeiten ein.
+2. Stell unter **Verspätungsalarm** ein, ab wie vielen Minuten Verspätung du Bescheid bekommen möchtest. Speichere die Strecke.
+3. Soll der Alarm auch bei geschlossener Karte funktionieren? Tippe oben auf den Alarm, wähle **Hintergrund-Push aktivieren** und erlaube die Benachrichtigungen im Browser. Für den Rückweg kannst du das getrennt einstellen.
 
-Bei einem Ausfall, einem verpassten Anschluss oder einer relevanten Verschiebung der Ankunft kann er auch bei geschlossener Karte benachrichtigen. Die Zustellung hängt von Netz, Browser und Betriebssystem ab. Nachrichten verfallen nach zwei Minuten. Das Gerät mit den Containern muss laufen. Ohne Push-Freigabe bleiben die Alarme in der geöffneten Karte verfügbar.
+**Mit Zielzeit** prüft Linienblick deine Verbindung jeden Tag in den 90 Minuten davor. Willst du um 8 Uhr ankommen, läuft der Alarm also von 6:30 bis 8 Uhr Ortszeit. **Ohne Zielzeit** läuft der Alarm im Hintergrund einmalig für 90 Minuten.
+
+Der Rechner mit Docker muss eingeschaltet bleiben. Je nach Netz, Browser und Betriebssystem können Nachrichten verspätet eintreffen. Nach zwei Minuten verfällt eine noch nicht zugestellte Nachricht. Tippst du auf eine Meldung, öffnet sich die passende Strecke.
+
+Tippe auf **Hintergrund-Push ausschalten**, um die Nachrichten abzubestellen. Das passiert auch automatisch, wenn du den Alarm ausschaltest oder die Strecke löschst. Änderst du die Strecke, musst du die Benachrichtigungen danach wieder einschalten.
 
 ## Architektur
 
 ![Der Browser fragt über Caddy und die Fastify-API Fahrtdaten bei der VAG ab. Der Worker prüft die in PostgreSQL gespeicherten Abos und verschickt Alarme über den Push-Dienst an den Service Worker.](docs/architektur.svg)
 
-- **Fahrtdaten abrufen.** [Caddy](Caddyfile) liefert die [3D-Karte](frontend/) aus und leitet Anfragen unter `/api/` an die [Fastify-API](backend/) weiter. Die API lässt nur die benötigten Fahrten- und Haltestellenabfragen zu. Sie bündelt identische Anfragen an VAG PULS und speichert Antworten bis zu 20 Sekunden zwischen.
-- **Abos verwalten.** Wenn du Hintergrund-Push aktivierst, speichert die [API](backend/subscriptions.ts) das Abo für die gewählte Richtung in PostgreSQL. Der [Worker](worker/) hält dort den letzten Prüfstand fest, damit er dieselbe Warnung nicht wiederholt. Ungültige Abos entfernt er bei HTTP 404 oder 410.
-- **Alarme senden.** Der Worker fragt etwa alle 45 Sekunden die aktuellen Fahrtdaten über die interne API ab. Er nutzt [dieselbe Berechnung](shared/commute.js) wie der Browser. Bei einer relevanten Änderung sendet er eine verschlüsselte Nachricht über den Push-Dienst des Browsers. Der [Service Worker](frontend/public/sw.js) zeigt sie auf dem Gerät an.
+### Woher kommen die Abfahrtszeiten?
 
-Die [eigenständige HTML-Version](frontend/README.md) ruft die VAG direkt auf. Dort funktionieren Alarme nur bei geöffneter Karte.
+[Caddy](Caddyfile) liefert die [Karte](frontend/) aus und leitet Anfragen unter `/api/` an die [Fastify-API](backend/) weiter. Die API erlaubt nur die Abfragen zu Fahrten und Haltestellen, die Linienblick braucht.
+
+Schauen mehrere Leute gleichzeitig auf dieselbe Abfahrtstafel, fragt die API nur einmal bei der VAG nach. Die Antwort von VAG PULS kann sie bis zu 20 Sekunden lang wiederverwenden.
+
+### Wie kommt der Alarm aufs Handy?
+
+Der [Worker](worker/) läuft auf dem Server weiter, wenn du die Karte schließt. Er holt etwa alle 45 Sekunden die aktuellen Fahrzeiten über die API. Ob du deinen Anschluss schaffst, [berechnet er genauso wie die App](shared/commute.js).
+
+Bei einem Alarm schickt er eine verschlüsselte Nachricht an den Push-Dienst des Browsers. Der [Service Worker](frontend/public/sw.js) zeigt sie auf dem Handy an.
+
+Die [Daten für den Versand](backend/subscriptions.ts) liegen in PostgreSQL. Dort steht auch, welche Fahrt der Worker zuletzt empfohlen und welche Warnung er bereits verschickt hat. So bekommst du dieselbe Nachricht nur einmal. Ist die Push-Adresse ungültig (HTTP 404 oder 410), löscht der Worker den Eintrag.
+
+Öffnest du die [HTML-Datei](frontend/README.md) direkt, fragt der Browser die VAG selbst ab. Dann funktionieren Alarme nur bei geöffneter Karte.
 
 ## Smartphone und HTTPS
 
-`localhost` ist nur auf dem Rechner mit dem laufenden Stack direkt erreichbar. Für Push auf anderen Geräten braucht die Web-App eine erreichbare HTTPS-Adresse mit gültigem Zertifikat. Die HTTP-Adresse im Heimnetz genügt dafür nicht. Auf iPhones ab iOS 16.4 die Seite zuerst [zum Home-Bildschirm hinzufügen](https://webkit.org/blog/13878/), darüber starten und dann die Freigabe erteilen.
+Über `localhost` erreichst du die Karte nur auf dem Rechner, auf dem Docker läuft. Für Benachrichtigungen auf dem Handy brauchst du eine HTTPS-Adresse mit gültigem Zertifikat. Das gilt auch im eigenen WLAN.
+
+Auf dem iPhone brauchst du mindestens iOS 16.4. [Füge die Seite zum Home-Bildschirm hinzu](https://webkit.org/blog/13878/), öffne sie über das neue Symbol und erlaube die Benachrichtigungen.
 
 <details>
 <summary><strong>Eigene Domain und HTTPS mit Caddy einrichten</strong></summary>
 
-Für einen Server mit eigener Domain den DNS-Eintrag setzen und folgende Werte in der lokalen `.env` anpassen. Caddy übernimmt TLS, wenn Port 80 und 443 erreichbar sind. Als VAPID-Kontakt eine gültige Kontakt-URL oder eine E-Mail-Adresse mit `mailto:` verwenden.
+Lass den DNS-Eintrag deiner Domain auf den Server zeigen. Sind die Ports 80 und 443 erreichbar, kümmert sich Caddy um das Zertifikat.
+
+Übernimm die folgenden Zeilen in deine `.env` und ersetze die Beispieldomain und die E-Mail-Adresse. Bei `VAPID_SUBJECT` kannst du auch eine Kontaktseite angeben.
 
 ```dotenv
 SITE_ADDRESS=linienblick.example.org
@@ -105,24 +127,37 @@ HTTPS_PORT=443
 VAPID_SUBJECT=mailto:betrieb@example.org
 ```
 
-Die Beispielwerte sind Platzhalter. Danach den Stack mit dem Startbefehl neu erstellen. Diese Konfiguration macht die Karte öffentlich zugänglich. Für private Tests die lokale Bindung belassen oder den Zugriff am vorgeschalteten HTTPS-Proxy beschränken. API und Datenbank haben keine veröffentlichten Host-Ports.
+Starte die Container mit `docker compose up -d --build --wait` neu.
+
+**Damit ist die Karte öffentlich erreichbar.** Für private Tests kannst du die Standardeinstellungen für `localhost` beibehalten oder den Zugriff über einen vorgeschalteten HTTPS-Proxy einschränken. Von außen erreichst du die API über Caddy. Die Datenbank ist nur im Docker-Netz erreichbar.
 
 </details>
 
 ## Daten und Betrieb
 
-**Ohne Push** bleiben deine Wege im Browser. Für Fahrtdaten sendet die App unter anderem Haltestellenkennungen, Zeitfenster und Fahrtnummern an die API.
+### Was speichert Linienblick?
 
-**Mit Hintergrund-Push** speichert PostgreSQL zusätzlich das Geräteabo, einen Hash des zufälligen Geräteschlüssels, die aktivierten Strecken, Gehzeiten, Alarmeinstellungen und den letzten Prüfstand. Meldungen können auf dem Sperrbildschirm erscheinen.
+Die Strecken aus **Mein Weg** speichert dein Browser auf dem Gerät, auf dem du sie eingerichtet hast. Für die aktuellen Fahrzeiten fragt die App beim Server nach. Dabei übermittelt sie unter anderem Haltestellen, Fahrtnummern und den Zeitraum.
 
-Deaktiviere das Abo online, bevor du deine Browserdaten löschst. Schlägt der Abgleich fehl, kann die bisherige Servereinstellung aktiv bleiben, bis der Abgleich wieder gelingt.
+Erst mit **Hintergrund-Push** speichert der Server die Strecke selbst. So kann er auch bei geschlossener Karte prüfen, ob du rechtzeitig ankommst. Nutzt du die Funktion nur für den Weg zur Arbeit, speichert er den Hinweg mit deinen Gehzeiten, deiner Zielzeit und den Alarmeinstellungen. Der Rückweg bleibt auf deinem Gerät.
+
+Bevor du deine Browserdaten löschst, schalte die Benachrichtigungen unter **Mein Weg** aus. Solange dort „Abgleich ausstehend“ steht, kann der Server noch Nachrichten schicken.
+
+<details>
+<summary><strong>Welche Gerätedaten braucht der Server?</strong></summary>
+
+Für den Versand speichert der Server die Push-Adresse und die zugehörigen Schlüssel. Am Hash eines zufällig erzeugten Geräteschlüssels erkennt er das Gerät wieder. Der Geräteschlüssel selbst bleibt im Browser.
+
+Je nach Einstellung deines Handys können die Meldungen auch auf dem Sperrbildschirm erscheinen.
+
+</details>
 
 <details>
 <summary><strong>Datensicherung und Schlüssel</strong></summary>
 
-Sichere die Volumes `pg-data` und `db-key` gemeinsam und schütze die Sicherung vor fremdem Zugriff. Die Datenbank enthält auch den privaten VAPID-Schlüssel. Gehen die VAPID-Schlüssel verloren, müssen sich die Geräte erneut registrieren.
+Sichere `pg-data` und `db-key` immer zusammen. In der Datenbank liegt auch der private Schlüssel für Web Push (VAPID). Bewahre die Sicherung deshalb geschützt auf. Gehen die Schlüssel verloren, musst du die Benachrichtigungen auf jedem Gerät neu einrichten.
 
-**Achtung** – `docker compose down -v` löscht die Projektdaten. Nutze zum normalen Beenden `docker compose down`.
+Zum Beenden reicht `docker compose down`. **Mit `docker compose down -v` löschst du auch die Projektdaten.**
 
 </details>
 
@@ -159,7 +194,9 @@ node build/train.test.cjs
 node build/commute.test.cjs
 ```
 
-Die Browserprüfungen im Frontend setzen Chrome voraus. Den Pfad bei Bedarf über `CHROME_PATH` setzen. Der Push-Test benötigt zusätzlich die installierten Abhängigkeiten aus dem Hauptverzeichnis und einen Build mit `HOSTED=1`. Führe dazu im Frontend-Verzeichnis diese PowerShell-Befehle aus.
+Die Browsertests laufen in Chrome. Falls die Tests Chrome nicht finden, gib den Pfad über `CHROME_PATH` an.
+
+Für den Push-Test brauchst du auch die Pakete aus dem Hauptverzeichnis. Wenn du die Befehle oben schon ausgeführt hast, kannst du in PowerShell direkt im Ordner `frontend` weitermachen.
 
 ```powershell
 $env:HOSTED = "1"
@@ -168,6 +205,6 @@ node build/push.check.cjs
 Remove-Item Env:HOSTED
 ```
 
-GitHub Actions baut den Compose-Stack auf Linux, prüft die HTTP-Endpunkte, legt Testabos an und prüft mit synthetischen VAG-Daten die Alarmberechnung, Speicherung und Erstellung verschlüsselter Push-Nachrichten. Die Tests versenden keine Meldungen an echte Geräte.
+GitHub Actions startet die Container unter Linux und prüft, ob Webserver und API antworten. Die Tests verwenden Beispieldaten für Fahrten und Geräte. Sie prüfen, wann ein Alarm ausgelöst wird, was der Server speichert und ob er die Nachricht verschlüsselt. Echte Geräte bekommen keine Nachrichten.
 
 </details>
