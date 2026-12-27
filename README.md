@@ -1,6 +1,46 @@
-# Linienblick
+<p align="center">
+  <img src="frontend/public/icon-192.png" width="72" alt="">
+</p>
+<h1 align="center">Linienblick</h1>
+<p align="center">
+  <strong>U-Bahn und Tram in Nürnberg und Fürth auf einer interaktiven 3D-Karte</strong><br>
+  Wann musst du los? Wie viel Zeit bleibt zum Umsteigen? Und bringt es etwas, zur Bahn zu rennen?
+</p>
+<p align="center">
+  <a href="#funktionen">Funktionen</a> ·
+  <a href="#lokal-mit-docker-compose-starten">Schnellstart</a> ·
+  <a href="#persönliche-alarme-einrichten">Alarme</a> ·
+  <a href="#daten-und-betrieb">Betrieb</a> ·
+  <a href="#entwicklung-und-tests">Entwicklung</a>
+</p>
 
-Eine interaktive 3D-Karte für U-Bahn und Straßenbahn in Nürnberg und Fürth. Die Karte verbindet aktuelle VAG-Abfahrten mit persönlichen Gehzeiten und Umstiegen. Die Positionen zwischen Haltestellen sind geschätzt. Linienblick ist ein unabhängiges Projekt.
+![Die U1 an der Lorenzkirche mit Abfahrten in beide Richtungen und den Linien U2 und U3 am Nürnberger Hauptbahnhof](docs/screenshots/lorenzkirche.jpg)
+
+Linienblick zeigt die **U1, U2 und U3** sowie die **Tramlinien 4, 5, 6, 7, 8, 10 und 11**. Die Abfahrtsprognosen kommen von der VAG. Wo sich ein Fahrzeug zwischen zwei Halten befindet, schätzt die Karte anhand der Fahrzeiten. Fehlt eine Prognose, verwendet sie die Fahrplanzeit.
+
+## Funktionen
+
+### Lohnt sich der Sprint zur U1?
+
+Von **Fürth Rathaus zum Tiergarten** geht es mit der U1 bis Nürnberg Hbf und weiter mit der Tram 5. In der Aufnahme unten erreichst du mit der U1 um **19:02 Uhr** und der um **19:12 Uhr** dieselbe Tram um **19:42 Uhr**. Du kannst also bis **19:07 Uhr** bleiben, fünf Minuten zur U-Bahn gehen und kommst trotzdem gegen **20 Uhr** an.
+
+<p align="center">
+  <a href="docs/screenshots/mein-weg.jpg"><img src="docs/screenshots/mein-weg.jpg" width="32%" alt="Mein Weg empfiehlt, um 19:07 Uhr loszugehen. Nach dem Umstieg bleiben acht Minuten Puffer."></a>
+  <a href="docs/screenshots/mitfahrt.jpg"><img src="docs/screenshots/mitfahrt.jpg" width="32%" alt="Mitfahrt in der Tram 5 Richtung Tiergarten am Celtisplatz mit den nächsten beiden Halten"></a>
+  <a href="docs/screenshots/anschluesse.jpg"><img src="docs/screenshots/anschluesse.jpg" width="32%" alt="Anschlussprüfung am Nürnberger Hauptbahnhof mit vier Minuten Umsteigezeit"></a>
+</p>
+
+| Im Alltag | So geht’s |
+| --- | --- |
+| **Wann muss ich los?** | Speichere unter **Mein Weg** Hin- und Rückweg mit deinen Gehzeiten und optionaler Zielzeit. Vergleiche normales und zügiges Gehen oder schau, was sich ändert, wenn du 5, 10 oder 15 Minuten später aufbrichst. |
+| **Was fährt gleich?** | Tippe eine Station an. **Alle Abfahrten** zeigt die nächsten 30 Minuten mit Gleis oder Steig, Planzeit und Prognose. Unter **Hinweise** findest du gemeldete Änderungen, unter **Bahnhof** die Ausstattung und verfügbare Aufzugsstandorte. |
+| **Wo ist meine Bahn?** | Tippe auf ein Fahrzeug oder seine Markierung im Linienband. In der **Mitfahrt** folgt die Kamera der Fahrt und zeigt die nächsten Halte mit Uhrzeiten. |
+| **Schaffe ich den Anschluss?** | Wähle unter **Anschlüsse** einen kommenden Halt und deine Umsteigezeit. Der Puffer zeigt, wie viel Zeit nach dem Fußweg bleibt. Du kannst auch nach Bus, S-Bahn oder Regionalzug filtern. |
+| **Was, wenn sich etwas ändert?** | Aktiviere den **Verspätungsalarm** für deinen Weg. Mit [Hintergrund-Push](#persönliche-alarme-einrichten) bekommst du auch bei geschlossener Karte Hinweise auf Ausfälle, verpasste Anschlüsse und spätere Ankünfte. |
+
+**Mein Weg** vergleicht Fahrten auf deiner gespeicherten Strecke, direkt oder mit einem Umstieg an derselben Haltestelle. Alternative Routen und deinen GPS-Standort bezieht die Berechnung nicht ein.
+
+Linienblick ist ein unabhängiges Projekt. Die Screenshots sind Momentaufnahmen mit Fahrtdaten von [VAG Nürnberg](https://opendata.vag.de/dataset/api-echtzeitauskunft), Kartendaten © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), und 3D-Gebäuden der [Bayerischen Vermessungsverwaltung](https://www.geodaten.bayern.de/). [Datenquellen, Lizenzen und Grenzen der Darstellung](frontend/README.md#daten-und-grenzen)
 
 ## Lokal mit Docker Compose starten
 
