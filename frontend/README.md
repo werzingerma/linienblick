@@ -1,17 +1,17 @@
 # Linienblick · U-Bahn und Tram in Nürnberg und Fürth
 
-Für den Betrieb mit Hintergrund-Push folge der [Compose-Anleitung](../README.md). Die folgenden Hinweise beschreiben die eigenständige HTML-Version.
+Diese Anleitung beschreibt die eigenständige HTML-Version. Hintergrund-Push ist in der [Version mit Docker Compose](../README.md) verfügbar.
 
-Öffne **Linienblick-Netz.html** direkt in einem aktuellen Browser mit WebGL 2. Die Datei enthält Three.js, Geometrie und die komplette Bedienoberfläche. Nur der Abruf bei der VAG braucht Internetzugang. Ohne Verbindung bleibt die Karte bedienbar, Züge und Abfahrtszeiten werden ausgeblendet.
+**Linienblick-Netz.html** lässt sich direkt in einem aktuellen Browser mit WebGL 2 öffnen. Die Datei enthält Three.js, Geometrie und die komplette Bedienoberfläche. Nur der Abruf bei der VAG braucht Internetzugang. Ohne Verbindung bleibt die Karte bedienbar, Züge und Abfahrtszeiten werden ausgeblendet.
 
 ## Mein Weg
 
-Über **Mein Weg** oben rechts legst du einen Hin- und Rückweg mit U-Bahn oder Straßenbahn an. Die Auswahl bietet direkte Verbindungen und Wege mit einem Umstieg an derselben VGN-Haltestelle. Neue Strecken starten am ausgewählten Halt, der ungespeicherte Rückweg übernimmt die umgekehrte Reihenfolge. Zum Bearbeiten oder Löschen einer gespeicherten Strecke auf „Ändern“ tippen. Einstellungen liegen lokal im Browser. Bei gesperrtem Speicher gelten sie für die geöffnete Seite. Ein anderer Browser oder Dateipfad kann einen eigenen Speicher verwenden.
+Unter **Mein Weg** lassen sich Hin- und Rückweg mit U-Bahn oder Straßenbahn speichern. Die Auswahl bietet direkte Verbindungen und Wege mit einem Umstieg an derselben VGN-Haltestelle. Neue Strecken starten am ausgewählten Halt, der ungespeicherte Rückweg übernimmt die umgekehrte Reihenfolge. Zum Bearbeiten oder Löschen einer gespeicherten Strecke auf „Ändern“ tippen. Einstellungen liegen lokal im Browser. Bei gesperrtem Speicher gelten sie für die geöffnete Seite. Ein anderer Browser oder Dateipfad kann einen eigenen Speicher verwenden.
 
-- **Losgehzeit.** Trage normale und zügige Gehzeit bis zum Einstieg, gegebenenfalls die Umsteigezeit und den Fußweg am Ziel ein. In den letzten 90 Minuten vor der täglichen Zielzeit wird die späteste passende Fahrt auf dem gewählten Weg ermittelt. Sonst zählt die schnellste erreichbare Ankunft. Bei gleicher Ankunft gewinnt die spätere Abfahrt. Der Einstieg enthält keinen extra Puffer. Plane Wartezeit und Treppen in deine Gehzeit ein.
-- **Tempo und Abfahrtsvergleich.** Die App prüft die tatsächliche Haltefolge, Ein- und Ausstiegsverbote und deine Umsteigezeit. Sie vergleicht normales und zügiges Gehen ab jetzt und zeigt für normales Gehen auch die Ankunft bei 5, 10 und 15 Minuten späterem Aufbruch. Der Vergleich bezieht sich auf die gespeicherten Linien und den gewählten Umsteigehalt. Er berücksichtigt weder alternative Strecken noch die aktuelle Position der Person.
+- **Losgehzeit.** Die Berechnung berücksichtigt die Gehzeit zur Haltestelle bei normalem und zügigem Tempo, die Umsteigezeit und den Fußweg am Ziel. In den letzten 90 Minuten vor der täglichen Zielzeit wird die späteste passende Fahrt auf dem gewählten Weg ermittelt. Sonst zählt die schnellste erreichbare Ankunft. Bei gleicher Ankunft gewinnt die spätere Abfahrt. Die App rechnet vor dem Einstieg keinen Puffer ein. Wartezeiten und Treppen zählen daher zur Gehzeit.
+- **Tempo und Abfahrtsvergleich.** Die App prüft die tatsächliche Haltefolge, Ein- und Ausstiegsverbote und die eingetragene Umsteigezeit. Sie vergleicht normales und zügiges Gehen ab jetzt und zeigt für normales Gehen auch die Ankunft bei 5, 10 und 15 Minuten späterem Aufbruch. Der Vergleich bezieht sich auf die gespeicherten Linien und den gewählten Umsteigehalt. Er berücksichtigt weder alternative Strecken noch die aktuelle Position der Person.
 - **Verspätungsalarm.** Standardmäßig aus. Je Strecke ist ein Grenzwert ab 1, 3, 5, 10 oder 15 Minuten wählbar. Ausfälle und zu kurze Umstiege für die geplante oder zuvor empfohlene Fahrt lösen unabhängig vom Grenzwert Hinweise aus. Bei Zielzeit ist die Überwachung täglich in den 90 Minuten davor aktiv, ohne Zielzeit für die ausgewählte Strecke. Ein Tipp auf den Alarm im Kopfbereich führt zu den Einstellungen. Systemmeldungen sind optional und brauchen einen unterstützten Browser und Freigabe. Sie lassen sich für die Karte gemeinsam abschalten.
-- **Grenzen.** Die HTML-Datei muss geöffnet sein. Im Hintergrund kann der Browser Aktualisierungen drosseln oder pausieren. Es gibt keinen externen Benachrichtigungsdienst. Ein aktiver Alarm prüft etwa alle 45 Sekunden, sonst wird der ausgewählte Weg in der sichtbaren Karte ungefähr alle 65 Sekunden aktualisiert. Bei fehlenden Daten ist keine zuverlässige Warnung möglich. Der Alarm setzt voraus, dass du noch am Start bist. Nach dem Aufbruch dient „Mitfahrt“ mit dem Anschlussmonitor zur weiteren Orientierung.
+- **Grenzen.** Die HTML-Datei muss geöffnet sein. Im Hintergrund kann der Browser Aktualisierungen drosseln oder pausieren. Es gibt keinen externen Benachrichtigungsdienst. Ein aktiver Alarm prüft etwa alle 45 Sekunden, sonst wird der ausgewählte Weg in der sichtbaren Karte ungefähr alle 65 Sekunden aktualisiert. Bei fehlenden Daten ist keine zuverlässige Warnung möglich. Der Alarm ist für die Zeit vor dem Aufbruch gedacht. Unterwegs zeigt „Mitfahrt“ die nächsten Halte und Anschlüsse.
 - **Daten.** Abfahrten, Fahrtverläufe und explizite Ausfallkennungen stammen aus PULS. Für die Abfragen gehen Haltestellenkennungen, Verkehrsmittel, Zeitfenster und Fahrtnummern an die VAG. Der Fahrplan ersetzt fehlende Prognosen. Es werden nur die zurückgegebenen Fahrten berücksichtigt, je Haltestellenabfrage höchstens 100. Angezeigte Ankünfte am Ziel sind auf volle Minuten aufgerundet, die Losgehzeiten auf volle Minuten abgerundet. Vergleiche und Anschlüsse werden sekundengenau berechnet.
 
 ## Bedienung
@@ -22,13 +22,13 @@ Für den Betrieb mit Hintergrund-Push folge der [Compose-Anleitung](../README.md
 - U1 verbindet Fürth Hardhöhe und Langwasser Süd, U2 Röthenbach und Flughafen, U3 Großreuth bei Schweinau und Nordwestring. Kurze Fahrten wie U2 bis Ziegelstein erscheinen mit ihrem tatsächlichen Ziel. Die parallelen Linien zwischen Rothenburger Straße und Rathenauplatz sind grafisch versetzt.
 
 - Ziehen verschiebt die Karte. Drehen und Neigen geht mit gedrückter rechter Maustaste. Auf Touchscreens drehen zwei Finger die Karte. Pinch und Mausrad zoomen.
-- Wähle eine Station über den Stationsnamen, den Linienverlauf oder das Auswahlfeld in der Infokarte. Die Karte zeigt die nächste gemeldete Abfahrt der gewählten Linie je Richtung. Ausfälle, Durchfahrten und Einstiegsverbote werden gekennzeichnet.
+- Eine Station lässt sich über den Namen, den Linienverlauf oder das Auswahlfeld in der Infokarte auswählen. Die Karte zeigt die nächste gemeldete Abfahrt der gewählten Linie je Richtung. Ausfälle, Durchfahrten und Einstiegsverbote werden gekennzeichnet.
 - **Alle Abfahrten** öffnet die Tafel des ausgewählten Verkehrsmittels mit Gleis oder Steig, Prognose, Planzeit und Abweichung für die nächsten 30 Minuten. Eine positive Abweichung bedeutet Verspätung. „Fahrplan“ steht für eine Zeit ohne bestätigte Prognose. Für bereits fahrende Züge kann die Mitfahrt aus der Tafel gestartet werden.
 - **Hinweise** zeigt gemeldete Ausnahmen und Sonderinformationen für den gesamten Bahnhof. Darunter können Baustellen an Bus- und Tramlinien sein. Die Hinweise decken nicht zwingend alle Störungen ab. Der Link zur VAG führt zur offiziellen Meldungsübersicht.
 - **Bahnhof** listet Ausstattung, Umsteigemöglichkeiten und verfügbare Aufzugsdetails auf. „Auf der Karte zeigen“ hebt den gewählten Aufzug hervor. Antippen des Symbols öffnet wieder die Details. Die Zielscheibe zentriert den Bahnhof.
-- Tippe auf einen roten Zug oder eine rote Markierung im Linienband, um ihm zu folgen. Das Kreuz beendet die Mitfahrt.
+- Ein Tipp auf einen roten Zug oder eine rote Markierung im Linienband startet die Mitfahrt. Das Kreuz beendet die Mitfahrt.
 - Die Schaltfläche mit den vier Ecken zeigt das gesamte Netz. Der Kompass richtet die Karte nach Norden aus.
-- Die Anzeige folgt der aktuellen Uhrzeit. Der Status oben rechts zeigt die Verbindung zur VAG an. Bei unvollständigen Antworten erscheinen nur die verfügbaren Fahrten. Bei Ausfall oder mehr als 150 Sekunden Zeitabweichung verschwinden die Fahrten. Die Karte versucht automatisch, wieder Daten abzurufen. Über den Status und „Aktualisieren“ kannst du direkt einen Abruf anstoßen.
+- Die Anzeige folgt der aktuellen Uhrzeit. Der Status oben rechts zeigt die Verbindung zur VAG an. Bei unvollständigen Antworten erscheinen nur die verfügbaren Fahrten. Bei Ausfall oder mehr als 150 Sekunden Zeitabweichung verschwinden die Fahrten. Die Karte versucht automatisch, wieder Daten abzurufen. „Aktualisieren“ im Statusfenster lädt die Daten sofort neu.
 
 ## Entwickeln
 
@@ -70,7 +70,7 @@ Der Build erzeugt **Linienblick-Netz.html** im übergeordneten Ordner. Der Brows
 
 ## Optionaler Kartenimport
 
-Das gebündelte Stadtmodell genügt für Build und Tests. Für einen Neuimport mit Python 3.9 oder kompatibler Version den Mittelfranken-Auszug von Geofabrik als `build/map.osm.pbf` speichern. Die sechs CityGML-Dateien benötigen zusammen rund 740 MB. Starte im Projektordner folgende Befehle.
+Das gebündelte Stadtmodell genügt für Build und Tests. Für einen Neuimport mit Python 3.9 oder kompatibler Version den Mittelfranken-Auszug von Geofabrik als `build/map.osm.pbf` speichern. Die sechs CityGML-Dateien benötigen zusammen rund 740 MB. Der Import läuft im Ordner `frontend`.
 
 ```sh
 python -m pip install numpy==1.26.4 requests osmium==4.0.2 shapely==2.0.7 pyproj==3.6.1 networkx scipy
