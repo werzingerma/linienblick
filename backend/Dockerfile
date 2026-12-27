@@ -10,5 +10,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY package.json ./
 COPY shared ./shared
 COPY backend ./backend
+COPY database ./database
+COPY frontend/data/city.gz frontend/data/tram.json ./frontend/data/
 USER node
 CMD ["node","backend/main.ts"]

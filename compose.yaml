@@ -1,6 +1,36 @@
 name: linienblick
 services:
+  init-key:
+    image: node:24-alpine
+    command: ["node", "/init.mjs"]
+    volumes:
+      - ./database/init.mjs:/init.mjs:ro
+      - db-key:/run/db-key
+    restart: "no"
+  db:
+    image: postgres:17-alpine
+    depends_on:
+      init-key:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_USER: linienblick
+      POSTGRES_DB: linienblick
+      POSTGRES_PASSWORD_FILE: /run/db-key/password
+    volumes:
+      - db-key:/run/db-key:ro
+      - pg-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "linienblick", "-d", "linienblick"]
+      interval: 4s
+      timeout: 4s
+      retries: 12
   api:
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - db-key:/run/db-key:ro
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -32,5 +62,7 @@ services:
       timeout: 4s
       retries: 5
 volumes:
+  db-key:
+  pg-data:
   caddy-data:
   caddy-config:

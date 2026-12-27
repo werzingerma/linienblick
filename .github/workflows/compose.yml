@@ -28,6 +28,7 @@ jobs:
           curl -fsS http://localhost:8080/api/health
           curl -fsS http://localhost:8080/ -o /tmp/map.html
           grep -q '<title>Linienblick' /tmp/map.html
+          node tests/device.mjs
       - if: failure()
         run: docker compose logs --tail=80
       - if: always()
