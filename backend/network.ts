@@ -25,7 +25,12 @@ export function profiles(input: unknown) {
     const cfg = restore(values);
     if (!cfg?.alarm) return;
     const { legs, ...plain } = cfg;
-    accepted[id] = plain;
+    if (plain.goal) accepted[id] = plain;
+    else {
+      const until = (values as { until: number }).until;
+      if (!Number.isSafeInteger(until) || until <= Date.now() || until > Date.now() + 91 * 60000) return;
+      accepted[id] = { ...plain, until };
+    }
   }
   if (Object.keys(accepted).length) return accepted;
 }

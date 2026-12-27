@@ -40,6 +40,24 @@ services:
       interval: 8s
       timeout: 4s
       retries: 6
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["node", "worker/main.ts"]
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - db-key:/run/db-key:ro
+    environment:
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-https://github.com/werzingerma}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "process.exit(Date.now()-Number(require('fs').readFileSync('/tmp/worker-ready','utf8'))<150000?0:1)"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
   web:
     depends_on:
       api:
