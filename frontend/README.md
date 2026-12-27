@@ -1,5 +1,7 @@
 # Linienblick · U-Bahn und Tram in Nürnberg und Fürth
 
+Für den Betrieb mit Hintergrund-Push folge der [Compose-Anleitung](../README.md). Die folgenden Hinweise beschreiben die eigenständige HTML-Version.
+
 Öffne **Linienblick-Netz.html** direkt in einem aktuellen Browser mit WebGL 2. Die Datei enthält Three.js, Geometrie und die komplette Bedienoberfläche. Nur der Abruf bei der VAG braucht Internetzugang. Ohne Verbindung bleibt die Karte bedienbar, Züge und Abfahrtszeiten werden ausgeblendet.
 
 ## Mein Weg
@@ -30,7 +32,7 @@
 
 ## Entwickeln
 
-Mit Node.js 22 im Projektordner ausführen.
+Mit Node.js 24 im Ordner `frontend` ausführen.
 
 ```sh
 npm ci
@@ -42,11 +44,11 @@ Der Build erzeugt **Linienblick-Netz.html** im übergeordneten Ordner. Der Brows
 
 - `src/index.html` enthält Layout und Styles.
 - `src/index.js` steuert Kamera, Animation und Oberfläche.
-- `src/commute.js` berechnet Wege, Anschlüsse und Alarme. `src/way.js`, `src/wayView.js`, `src/way.html` und `src/way.css` bilden die Bedienoberfläche. `node build/commute.test.cjs` testet die Zeitberechnung ohne Netz. `npm run test:way` prüft zusätzlich das Speichern der Fahrt von Fürth Rathaus zum Tiergarten, Browsermeldungen über eine Testimplementierung und den Ausfall des Datenabrufs.
+- `../shared/commute.js` berechnet Wege, Anschlüsse und Alarme. `src/way.js`, `src/wayView.js`, `src/way.html` und `src/way.css` bilden die Bedienoberfläche. `node build/commute.test.cjs` testet die Zeitberechnung ohne Netz. `npm run test:way` prüft zusätzlich das Speichern der Fahrt von Fürth Rathaus zum Tiergarten, Browsermeldungen über eine Testimplementierung und den Ausfall des Datenabrufs.
 - `src/city.js` erzeugt Stadtmodell, Linien und Gleise. `src/vehicles.js` baut die Fahrzeuge abschnittsweise und teilt die Geometrie aller Wagen desselben Typs.
 - `src/connections.js` lädt Abfahrten für die VGN-Kennung am gewählten Umstieg und verschiebt das Abfragefenster bei einer späteren Ankunft. Die API liefert bis zu 100 Einträge je Abfrage. Der Monitor aktualisiert sich alle 30 Sekunden, solange er sichtbar ist.
 - `src/buildings.js` trianguliert die amtlichen Dachflächen und Fassaden und ergänzt die vereinfachten Gebäude um Dächer und Fenster.
-- `src/train.js` lädt die Fahrtverläufe des ausgewählten Netzes. Bei sichtbarem Tab wird ungefähr alle 65 Sekunden aktualisiert. Der Prototyp fragt direkt vom Endgerät ab. Für einen größeren öffentlichen Betrieb sollten Abrufe gebündelt und zwischengespeichert werden.
+- `../shared/train.js` lädt die Fahrtverläufe des ausgewählten Netzes. Bei sichtbarem Tab wird ungefähr alle 65 Sekunden aktualisiert. Der Prototyp fragt direkt vom Endgerät ab. Für einen größeren öffentlichen Betrieb sollten Abrufe gebündelt und zwischengespeichert werden.
 
 - `src/station.js` ruft über die VGN-Kennung die PULS-Abfahrten aller Verkehrsmittel für die ausgewählte Station ab und zeigt das gewählte Verkehrsmittel sowie alle Bahnhofshinweise. Die Tafel aktualisiert sich bei sichtbarem Tab alle 30 Sekunden, unabhängig von den Fahrten. Bei Ausfall der Tafel können noch explizite Ausfallmeldungen aus den Fahrtverläufen angezeigt werden.
 - Die Zuordnung nutzt Betriebstag und Fahrtnummer. Für fehlende Einzelmeldungen können nur Ausfälle mit bekannten Halten und Zeiten ergänzt werden. Abfahrtszeiten mit Ausblendekennzeichen werden unterdrückt. Eine fehlende Prognose gilt nicht als Pünktlichkeitsbestätigung.
