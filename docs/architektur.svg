@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 436" width="1120" height="436" role="img" aria-labelledby="title description">
+  <title id="title">Linienblick – Fahrtdaten und Hintergrund-Push</title>
+  <desc id="description">Der Browser und der Worker fragen über die Fastify-API Daten bei VAG PULS ab. Caddy nimmt Anfragen des Browsers entgegen. API und Worker nutzen PostgreSQL. Über den Push-Dienst erreicht der Alarm den Service Worker auf dem Gerät.</desc>
+  <defs>
+    <marker id="blue" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto-start-reverse"><path fill="#105cd5" d="M0 0 4 2 0 4Z"/></marker>
+    <marker id="green" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto-start-reverse"><path fill="#007c75" d="M0 0 4 2 0 4Z"/></marker>
+    <marker id="red" markerWidth="4" markerHeight="4" refX="3.5" refY="2" orient="auto-start-reverse"><path fill="#c92742" d="M0 0 4 2 0 4Z"/></marker>
+    <style>
+      text { font-family: Arial, sans-serif; font-size: 18px; fill: #455e74; text-anchor: middle; }
+      .name { font-weight: bold; font-size: 23px; fill: #142a40; }
+      .key { font-size: 18px; font-weight: bold; text-anchor: start; }
+      .box { fill: #fff; stroke: #ccdce9; stroke-width: 1.5; }
+      .icon { stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="436" rx="22" fill="#f2f6fb"/>
+  <g transform="translate(49 35)">
+    <circle r="8" fill="#fff" stroke="#105cd5" stroke-width="5"/><text class="key" x="21" y="6">Fahrtdaten abfragen</text>
+    <circle cx="358" r="8" fill="#fff" stroke="#c92742" stroke-width="5"/><text class="key" x="379" y="6">Abos verwalten</text>
+    <circle cx="700" r="8" fill="#fff" stroke="#007c75" stroke-width="5"/><text class="key" x="721" y="6">Benachrichtigungen senden</text>
+  </g>
+
+  <!-- Die Pfeile zeigen die Richtung der Anfragen und der Push-Zustellung. -->
+  <g fill="none" stroke-width="5">
+    <g stroke="#105cd5" marker-end="url(#blue)">
+      <path d="M253 126h48"/><path d="M533 126h48"/><path d="M813 126h48"/>
+      <path d="M666 283V194"/>
+    </g>
+    <g stroke="#c92742" marker-end="url(#red)">
+      <path d="M752 190v30q0 16 16 16h196q16 0 16 16v26"/>
+      <path d="M817 346h44" marker-start="url(#red)"/>
+    </g>
+    <g stroke="#007c75" marker-end="url(#green)">
+      <path d="M587 346h-48"/><path d="M307 346h-48"/>
+      <path d="M140 283V194"/>
+    </g>
+  </g>
+  <text x="219" y="243">Antippen</text>
+  <text x="581" y="243">Fahrtdaten</text>
+  <text x="868" y="222">Push-Abo</text>
+
+  <g transform="translate(140 126)">
+    <rect class="box" x="-113" y="-64" width="226" height="128" rx="16"/>
+    <g class="icon" stroke="#105cd5" transform="translate(0 -31)"><rect x="-18" y="-14" width="36" height="27" rx="4"/><path d="M-18-6h36M-12-10h1m5 0h1M-8 7l7-7 5 5 5-5"/></g>
+    <text class="name" y="12">Browser</text>
+    <text y="40">Three.js · 3D-Karte</text>
+  </g>
+  <g transform="translate(420 126)">
+    <rect class="box" x="-113" y="-64" width="226" height="128" rx="16"/>
+    <g class="icon" stroke="#105cd5" transform="translate(0 -31)"><path d="M0-17 15-11V0Q15 11 0 18Q-15 11-15 0V-11Z"/><path d="m-7 0 5 5 10-11"/></g>
+    <text class="name" y="12">Caddy</text>
+    <text y="40">Webserver · Proxy</text>
+  </g>
+  <g transform="translate(700 126)">
+    <rect class="box" x="-113" y="-64" width="226" height="128" rx="16"/>
+    <g class="icon" stroke="#105cd5" transform="translate(0 -31)"><rect x="-17" y="-15" width="34" height="12" rx="3"/><rect x="-17" y="3" width="34" height="12" rx="3"/><path d="M-10-9h1m-1 18h1M1-9h9M1 9h9"/></g>
+    <text class="name" y="12">Fastify-API</text>
+    <text y="40">Cache · 20 Sekunden</text>
+  </g>
+  <g transform="translate(980 126)">
+    <rect class="box" x="-113" y="-64" width="226" height="128" rx="16"/>
+    <g class="icon" stroke="#105cd5" transform="translate(0 -31)"><rect x="-13" y="-17" width="26" height="28" rx="6"/><path d="M-13 0h26M-13-10h26M-7 6h1M6 6h1M-7 11l-5 6m19-6 5 6"/></g>
+    <text class="name" y="12">VAG PULS</text>
+    <text y="40">Fahrten · Abfahrten</text>
+  </g>
+  <g transform="translate(140 346)">
+    <rect class="box" x="-113" y="-64" width="226" height="128" rx="16"/>
+    <g class="icon" stroke="#007c75" transform="translate(0 -31)"><path d="M-15 10h30l-4-7V-3a11 11 0 0 0-22 0v6ZM-4 15q4 5 8 0M0-17v3"/></g>
+    <text class="name" y="12">Service Worker</text>
+    <text y="40">Meldung anzeigen</text>
+  </g>
+  <g transform="translate(420 346)">
+    <rect class="box" x="-113" y="-64" width="226" height="128" rx="16"/>
+    <g class="icon" stroke="#007c75" transform="translate(0 -31)"><path d="M-18-2 17-16 5 17-2 5ZM-2 5l19-21"/></g>
+    <text class="name" y="12">Push-Dienst</text>
+    <text y="40">Browseranbieter</text>
+  </g>
+  <g transform="translate(700 346)">
+    <rect class="box" x="-113" y="-64" width="226" height="128" rx="16"/>
+    <g class="icon" stroke="#007c75" transform="translate(0 -31)"><circle r="16"/><path d="M0-10V0l7 4"/></g>
+    <text class="name" y="12">Worker</text>
+    <text y="40">Prüfung alle 45 Sek.</text>
+  </g>
+  <g transform="translate(980 346)">
+    <rect class="box" x="-113" y="-64" width="226" height="128" rx="16"/>
+    <g class="icon" stroke="#c92742" transform="translate(0 -31)"><ellipse cy="-11" rx="16" ry="6"/><path d="M-16-11v22a16 6 0 0 0 32 0v-22M-16 0a16 6 0 0 0 32 0"/></g>
+    <text class="name" y="12">PostgreSQL</text>
+    <text y="40">Abos · Alarmstatus</text>
+  </g>
+</svg>
