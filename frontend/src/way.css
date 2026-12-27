@@ -1,0 +1,366 @@
+#myWay {
+  right: var(--g);
+  top: calc(var(--g) + 63px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 11px 15px;
+  border-radius: 13px;
+  letter-spacing: -0.15px;
+}
+#myWay svg {
+  color: var(--blue);
+  width: 18px;
+  height: 18px;
+}
+#myWay:hover {
+  color: var(--blue);
+}
+#myWay.warn,
+#wayWarning {
+  background: #fff0d6;
+  color: #834702;
+}
+#myWay.warn svg {
+  color: inherit;
+}
+#way {
+  width: min(514px, 96vw);
+  max-width: 96vw;
+  padding: 0;
+  max-height: 92dvh;
+}
+#way[open] {
+  display: flex;
+  flex-direction: column;
+}
+#way header,
+.wayFoot,
+#alarmBox,
+.leaveTime,
+.wayLeg,
+.wayCompare {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#way header {
+  padding: 16px 20px 10px;
+}
+#wayTitle {
+  flex: 1;
+  margin: 0;
+}
+#way .icon {
+  background: #edf2f6;
+  color: var(--ink);
+  padding: 0;
+}
+#way .icon:hover {
+  background: #dae6ef;
+}
+#way nav {
+  display: flex;
+  background: #edf2f6;
+  border-radius: 10px;
+  margin: 0 20px 6px;
+  padding: 3px;
+}
+#way nav button {
+  flex: 1;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 8px;
+}
+#way nav button[aria-pressed='true'] {
+  color: var(--blue);
+  background: white;
+  box-shadow: 0 1px 5px #172f4520;
+}
+#way nav button.warning:after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: #df7306;
+}
+#wayBody {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 7px 20px 18px;
+}
+#way .fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+#way .wide {
+  grid-column: 1/-1;
+}
+#way label {
+  font-size: 12px;
+  font-weight: 650;
+  color: #465c70;
+}
+#way label span {
+  font-weight: 400;
+}
+#way input,
+#way select {
+  font:
+    600 14px/1.3 'Segoe UI',
+    system-ui,
+    sans-serif;
+  background: #f2f6f9;
+  width: 100%;
+  height: 38px;
+  display: block;
+  margin-top: 4px;
+  padding: 6px 9px;
+  border: 1px solid #b5c5d3;
+  border-radius: 8px;
+  color: var(--ink);
+  min-width: 0;
+}
+#way input:hover,
+#way select:hover {
+  border-color: #7d96ac;
+}
+#way :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+#way .desc {
+  display: block;
+  margin-top: 9px;
+  line-height: 1.45;
+}
+#way #pathHint {
+  margin-top: -5px;
+}
+#way .wayMain {
+  width: 100%;
+  margin-top: 13px;
+  padding: 12px;
+}
+#way button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#way .link {
+  color: var(--blue);
+  background: none;
+  padding: 7px 0;
+  font-size: 13px;
+}
+#way .link:hover {
+  text-decoration: underline;
+}
+#way .wayFoot,
+#alarmBox,
+.leaveTime,
+.wayCompare {
+  justify-content: space-between;
+}
+#routeForm .wayFoot {
+  margin-top: 4px;
+}
+#way #wayDelete {
+  color: #aa2941;
+}
+#journeyName {
+  font-size: 15px;
+  letter-spacing: -0.25px;
+}
+#wayWarning {
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 6px 0;
+}
+#way .summaryWay {
+  background: #e8f6f1;
+  color: #075b49;
+  border-radius: 12px;
+  margin: 6px 0 11px;
+  padding: 13px 15px;
+}
+#way .summaryWay.tight {
+  background: #fff2df;
+  color: #874100;
+}
+.leaveTime b {
+  font-size: 25px;
+  letter-spacing: -0.8px;
+}
+.leaveTime span {
+  font-weight: 700;
+  font-size: 14px;
+  text-align: right;
+}
+.summaryWay p {
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+#way h3 {
+  margin: 15px 0 5px;
+  font-size: 14px;
+  letter-spacing: -0.2px;
+}
+#way .wayLeg {
+  width: 100%;
+  border-radius: 0;
+  color: var(--ink);
+  text-align: left;
+  background: transparent;
+  padding: 7px 0;
+  font-size: 13px;
+}
+#way .wayLeg:hover strong {
+  color: var(--blue);
+}
+.wayLeg > span:nth-child(2) {
+  flex: 1;
+}
+.wayLeg small,
+.wayLeg strong {
+  display: block;
+}
+.wayLeg time {
+  font-weight: 700;
+}
+.wayLeg small {
+  font-weight: 450;
+  margin-top: 2px;
+}
+#way .wayTransfer,
+#way .pace {
+  font-size: 13px;
+  margin: 0;
+  padding: 9px 11px;
+  background: #eff4f8;
+  border-radius: 8px;
+}
+#way .pace {
+  line-height: 1.5;
+}
+#way .wayCompare {
+  font-size: 13px;
+  border-bottom: 1px solid #e4eaf0;
+  padding: 7px 0;
+}
+.wayCompare > span {
+  flex: 1;
+}
+.wayCompare b {
+  min-width: 52px;
+  text-align: right;
+}
+.wayCompare small {
+  text-align: right;
+}
+#way .later {
+  color: #a64b09;
+}
+#way .same {
+  color: #00734e;
+}
+#alarmBox {
+  border-top: 1px solid #dce5ed;
+  padding-top: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 650;
+}
+#alarmDetails.desc,
+#notifyInfo.desc {
+  margin-top: 1px;
+}
+#way .error {
+  color: #9e3f17;
+}
+#way .empty {
+  padding: 15px 0;
+  font-size: 14px;
+}
+@media (max-width: 620px) {
+  #myWay {
+    font-size: 12px;
+    gap: 5px;
+    padding: 8px 11px;
+    top: calc(var(--g) + 56px);
+  }
+  #myWay svg {
+    width: 16px;
+    height: 16px;
+  }
+  #way header {
+    padding: 12px 14px 9px;
+  }
+  #way nav {
+    margin: 0 14px 5px;
+  }
+  #wayBody {
+    padding: 6px 14px 14px;
+  }
+  #way input,
+  #way select {
+    padding: 5px;
+    font-size: 13px;
+  }
+  #way .fieldGrid {
+    gap: 9px;
+  }
+  .leaveTime b {
+    font-size: 22px;
+  }
+  .leaveTime span {
+    font-size: 12px;
+  }
+  #way .summaryWay {
+    padding: 11px;
+  }
+}
+@media (max-width: 354px) {
+  #myWay {
+    top: calc(var(--g) + 77px);
+  }
+}
+@media (max-height: 520px) {
+  #way[open] {
+    display: block;
+    overflow: auto;
+  }
+  #wayBody {
+    overflow: visible;
+  }
+}
+
+#way #alarmShortcut {
+  background: #eff4f8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+@media (max-width: 395px) {
+  #myWay.warn {
+    top: calc(var(--g) + 88px);
+  }
+  #way #alarmShortcut {
+    font-size: 11px;
+    padding: 7px;
+  }
+}
+@media (max-height: 400px) and (min-width: 560px) {
+  #myWay {
+    right: calc(var(--g) + 60px);
+  }
+}

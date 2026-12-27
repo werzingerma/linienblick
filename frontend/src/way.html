@@ -1,0 +1,78 @@
+<button id="myWay" class="panel" aria-label="Mein Weg" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="6" cy="17" r="3" />
+    <circle cx="18" cy="6" r="3" />
+    <path d="M9 17h7a2.75 2.75 0 0 0 0-5.5H8A2.75 2.75 0 0 1 8 6h7" />
+  </svg>
+  <span id="wayLabel" aria-live="polite">Mein Weg</span>
+</button>
+<dialog id="way" aria-labelledby="wayTitle">
+  <header>
+    <h2 id="wayTitle">Mein Weg</h2>
+    <button id="alarmShortcut" class="link" hidden>Alarm</button>
+    <button id="wayRefresh" class="icon" aria-label="Fahrten aktualisieren" hidden></button
+    ><button id="wayExit" class="icon" aria-label="Schließen"></button>
+  </header>
+  <nav aria-label="Stammstrecke"><button id="there">Hinweg</button><button id="back">Rückweg</button></nav>
+  <div id="wayBody">
+    <form id="routeForm">
+      <div class="fieldGrid">
+        <label class="wide">Start<select id="wayFrom"></select></label>
+        <label class="wide">Ziel<select id="wayTo"></select></label>
+        <label class="wide">Verbindung<select id="wayPath" required></select></label>
+        <small class="wide" id="pathHint">U-Bahn und Tram mit bis zu einem Umstieg.</small>
+        <label
+          >Fußweg zum Start · Min.<input type="number" id="wayWalk" value="5" min="0" max="60" required
+        /></label>
+        <label
+          >Zügig zum Start · Min.<input type="number" id="wayFast" value="3" min="0" max="60" required
+        /></label>
+        <label id="wayTransferLabel"
+          >Umstieg · Min.<input type="number" id="wayTransfer" value="4" min="0" max="30" required
+        /></label>
+        <label
+          >Fußweg ab Ziel · Min.<input type="number" id="wayLast" value="0" min="0" max="60" required
+        /></label>
+        <label>Ankunft bis <span>(optional)</span><input type="time" id="wayGoal" /></label>
+        <label
+          >Verspätungsalarm<select id="wayAlarm">
+            <option value="0">Aus</option>
+            <option value="1">Ab 1 Minute</option>
+            <option value="3">Ab 3 Minuten</option>
+            <option value="5">Ab 5 Minuten</option>
+            <option value="10">Ab 10 Minuten</option>
+            <option value="15">Ab 15 Minuten</option>
+          </select></label
+        >
+      </div>
+      <small class="desc"
+        >Die tägliche Zielzeit gilt ab 90 Minuten vor der Ankunft. Ohne Zielzeit siehst du die nächste
+        passende Fahrt.</small
+      >
+      <small id="alarmHint" class="desc" hidden
+        >Bei aktivem Alarm melden wir auch Ausfälle und zu knappe Umstiege direkt in der geöffneten Karte.
+        Systemmeldungen kannst du anschließend freigeben.</small
+      >
+      <button class="wayMain" id="waySave">Speichern und prüfen</button>
+      <div class="wayFoot">
+        <button type="button" class="link" id="wayCancel">Abbrechen</button
+        ><button type="button" class="link" id="wayDelete">Strecke löschen</button>
+      </div>
+    </form>
+    <section id="journey" hidden>
+      <div class="wayFoot">
+        <strong id="journeyName"></strong><button class="link" id="wayEdit">Ändern</button>
+      </div>
+      <div id="wayWarning" role="status" hidden></div>
+      <div id="wayResult"></div>
+      <div id="alarmBox"><span id="alarmState"></span><button class="link" id="toggleAlarm"></button></div>
+      <small class="desc" id="alarmDetails"></small>
+      <button class="link" id="notifyWay" hidden>Systemmeldungen erlauben</button>
+      <small id="notifyInfo" class="desc"></small>
+    </section>
+    <small id="storageWarning" class="desc" hidden
+      >Speichern auf diesem Gerät ist gesperrt. Deine Auswahl gilt nur, solange diese Seite geöffnet
+      ist.</small
+    >
+  </div>
+</dialog>

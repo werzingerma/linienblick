@@ -1,0 +1,95 @@
+ort;haltestelle;toilette;lage_toilette;behindertengerechte_toilette;bike&ride;fahrradbox;park&ride;taxistand;fahrkartenautomat;verkaufsstelle;barrierearm;barrierearme_richtung_falls_nur_eine;umsteigemöglichkeit_U-Bahn;umsteigemöglichkeit_Tram;umsteigemöglichkeit_Bus;umsteigemöglickeit_DB
+Nürnberg;Gibitzenhof;;;;x;;;;x;;;;;;x;
+Nürnberg;Dianaplatz;;;;;;;x;x;;x;;;;x;
+Nürnberg;Alemannenstraße;;;;;;;;x;;x;;;;x;
+Nürnberg;Brehmstraße;;;;;;;;x;x;x;;;;x;
+Nürnberg;Landgrabenstraße;;;;;;;;x;;x;;;x;;
+Nürnberg;Steinbühl;;;;x;;;;x;x;x;;;x;;x
+Nürnberg;Kohlenhof;;;;;;;;x;;x;;;x;;
+Nürnberg;Plärrer;x;U-Bahn;x;x;;;x;x;x;x;;x;x;x;
+Nürnberg;Obere Turnstraße;;;;;;;;x;;x;;;x;x;
+Nürnberg;Hallertor;;;;;;;;x;;x;;;x;x;
+Nürnberg;Tiergärtnertor;x;Altstadtmauer;x;;;;;x;x;x;;;;;
+Nürnberg;Friedrich-Ebert-Platz;;;;x;;;x;x;;x;;x;;x;
+Nürnberg;Juvenellstraße;;;;;;;;x;x;x;;;;;
+Nürnberg;Bucherstraße / Nordring;;;;;;;;x;;x;;;;x;
+Nürnberg;Thon;;;;x;;;;x;;x;;;;x;
+Nürnberg;Cuxhavener Straße;;;;x;;;;x;;x;;;;;
+Nürnberg;Schleswiger Straße;;;;x;;;;x;;x;;;;x;
+Nürnberg;Bamberger Straße;;;;x;;;;x;;x;;;;x;
+Nürnberg;Am Wegfeld;x;;;x;;x;x;x;x;x;;;;x;
+Nürnberg;Worzeldorfer Straße;x;;;x;;;;x;;x;;;;x;
+Nürnberg;Saarbrückener Straße;;;;x;;;;x;x;x;;;;x;
+Nürnberg;Südfriedhof;;;;;;;x;x;;x;;;;x;
+Nürnberg;Finkenbrunn;;;;;;;;x;x;x;;;;x;
+Nürnberg;Am Rangierbahnhof;;;;;;;;x;;x;;;;x;
+Nürnberg;Trafowerk;;;;;;;;x;;x;;;;x;
+Nürnberg;Frankenstraße;x;;;x;;;x;x;x;x;;x;;x;
+Nürnberg;Lothringerstraße;;;;;;;;x;;;;;;x;
+Nürnberg;Siemensstraße;;;;x;;;;x;x;x;;;;;
+Nürnberg;Schuckertstraße;;;;;;;;x;;x;Worzeldorfer Straße;;;;
+Nürnberg;Humboldtstraße;;;;;;;;x;;x;;;;;
+Nürnberg;Christuskirche;;;;;;;x;x;;x;;;x;;
+Nürnberg;Aufseßplatz;x;;;x;;;x;x;x;x;;x;x;;
+Nürnberg;Celtisplatz;;;;x;;x;x;x;;x;;x;;;
+Nürnberg;Hauptbahnhof;x;U-Bahn;x;x;;;x;x;x;;;x;x;x;x
+Nürnberg;Marientunnel;;;;;;;;x;;x;;;x;;
+Nürnberg;Dürrenhof;;;;x;;;;x;;x;;;;x;x
+Nürnberg;Tullnaupark;;;;;;;x;x;;x;;;;;
+Nürnberg;Arminusstraße;;;;;;;;x;;;;;;;
+Nürnberg;Marthastraße;;;;;;;;x;;;;;;;
+Nürnberg;Business Tower;;;;x;;;;x;x;x;;;;x;
+Nürnberg;Lechnerstraße;;;;;;;;x;;;;;;;
+Nürnberg;Mögeldorf;x;;x;x;;x;x;x;x;x;;;;x;x
+Nürnberg;Balthasar-Neumann-Straße;;;;x;;;;x;;;;;;x;x
+Nürnberg;Siedlerstraße;;;;x;;;;x;;;;;;x;
+Nürnberg;Tiergarten;x;vom 1.10-31.03 geschlossen;;x;;;;x;;x;;;;x;
+Nürnberg;Doku-Zentrum;;;;x;;;;x;;x;;;x;x;
+Nürnberg;Dutzendteich;;;;x;;;;x;;x;;;;x;x
+Nürnberg;Fliegerstraße / EWF;;;;;;;;x;;x;;;;;
+Nürnberg;Immelmannstraße;;;;;;;;x;;x;;;;;
+Nürnberg;Scharrerstraße;;;;;;;x;x;;x;;;;;
+Nürnberg;Peterskirche;;;;;;;;x;;x;;;;x;
+Nürnberg;Harsdörfferplatz;;;;;;;;x;;x;;;;;
+Nürnberg;Schweiggerstraße;;;;;;;;x;x;x;Westfriedhof;;x;;
+Nürnberg;Hummelsteiner Weg;;;;;;;;x;;x;;;;;
+Nürnberg;Aufseßplatz;x;;;x;;;x;x;x;x;;x;x;;
+Nürnberg;Christuskirche;;;;;;;x;x;;x;;;x;;
+Nürnberg;Heynestraße;;;;;;;;x;x;x;;;;;
+Nürnberg;Landgrabenstraße;;;;;;;;x;x;x;;;x;;
+Nürnberg;Steinbühl;;;;x;;;;x;;x;;;x;;x
+Nürnberg;Kohlenhof;;;;;;;;x;;x;;;x;;
+Nürnberg;Plärrer;x;U-Bahn;x;x;;;x;x;x;x;;x;x;x;
+Nürnberg;Obere Turnstraße;;;;;;;;x;;x;;;x;x;
+Nürnberg;Hallertor;;;;;;;;x;;x;;;x;x;
+Nürnberg;Hallerstraße;;;;x;;;;x;;x;Doku-Zentrum;;;;
+Nürnberg;St. Johannisfriedhof;;;;;;;;x;x;;;;;x;
+Nürnberg;Julienstraße;;;;x;;;;x;;x;;;;;
+Nürnberg;Westfriedhof;;;;x;;x;;x;x;x;;;;x;
+Nürnberg;Tristanstraße;;;;;;;;x;;x;;;;;
+Nürnberg;Wodanstraße;;;;;;;;x;;x;;;x;;
+Nürnberg;Schweiggerstraße;;;;;;;;x;x;x;;;x;;
+Nürnberg;Scheurlstraße;;;;;;;;x;;;;;;;
+Nürnberg;Marientunnel;;;;;;;;x;;x;;;x;;
+Nürnberg;Hauptbahnhof;x;U-Bahn;x;x;;;x;x;x;;;x;x;x;x
+Nürnberg;Marientor;;;;;;;;x;;x;;;;;
+Nürnberg;Wöhrder Wiese;;;;x;;;;x;;x;;x;;;
+Nürnberg;Rathenauplatz;x;U-Bahn;x;x;;;x;x;x;x;;x;;x;
+Nürnberg;Stadtpark;;;;;;;;x;;;;;;;
+Nürnberg;Stresemannplatz;;;;x;;;x;x;x;x;;;;;
+Nürnberg;Deichslerstraße;;;;;;;;x;;x;;;;;
+Nürnberg;Tauroggenstraße;;;;;;;;x;x;x;;;;x;
+Nürnberg;Tafelhalle;;;;;;;;x;;x;;;;;
+Nürnberg;Ostbahnhof;;;;x;;;;x;;x;;;;;x
+Nürnberg;Thumenberger Weg;;;;;;;;x;x;x;;;;x;
+Nürnberg;Platnersberg;;;;;;;;x;;;;;;;
+Nürnberg;Erlenstegen;x;;;x;;;;x;;;;;;;x
+Nürnberg;Doku-Zentrum;;;;x;;;;x;;x;;;x;x;
+Nürnberg;Luitpoldhain;;;;;;;;x;;x;;;;;
+Nürnberg;Meistersingerhalle;;;;;;;x;x;;x;;;;x;
+Nürnberg;Platz der Opfer des Faschismus;;;;;;;;x;;x;;;;x;
+Nürnberg;Holzgartenstraße;;;;x;;;;x;;;;;;;
+Nürnberg;Wodanstraße;;;;;;;;x;;x;;;x;;
+Nürnberg;Schweiggerstraße;;;;;;;;x;x;x;;;x;;
+Nürnberg;Widhalmstraße;;;;x;;;;x;;x;;;;x;
+Nürnberg;Hauptbahnhof;x;U-Bahn;x;x;;;x;x;x;;;x;x;x;x

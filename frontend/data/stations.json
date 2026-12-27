@@ -1,0 +1,1527 @@
+{
+  "LS": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Bike & Ride",
+      "Park & Ride",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71031830",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "150",
+        "through": true,
+        "x": 5140,
+        "z": 5731
+      }
+    ],
+    "wc": "Oberfläche"
+  },
+  "GE": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71032035",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "145",
+        "through": true,
+        "x": 4751,
+        "z": 5391
+      }
+    ]
+  },
+  "LM": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000012",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "140",
+        "through": false,
+        "x": 4485,
+        "z": 5043
+      }
+    ]
+  },
+  "SR": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000014",
+        "location": "SR1, A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "150",
+        "through": true,
+        "x": 4127,
+        "z": 4631
+      },
+      {
+        "id": "71000289",
+        "location": "SR2, A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "150",
+        "through": true,
+        "x": 4118,
+        "z": 4634
+      }
+    ]
+  },
+  "LN": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71000016",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "142",
+        "through": true,
+        "x": 3692,
+        "z": 4134
+      }
+    ]
+  },
+  "ME": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Taxi",
+      "Ticketautomat"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71000018",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "130",
+        "through": true,
+        "x": 3171,
+        "z": 3794
+      }
+    ]
+  },
+  "BA": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Fahrradbox",
+      "Park & Ride",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71000020",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "150",
+        "through": true,
+        "x": 2701,
+        "z": 3627
+      }
+    ]
+  },
+  "HA": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71031148",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "140",
+        "through": true,
+        "x": 1431,
+        "z": 2841
+      }
+    ]
+  },
+  "FR": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "Tram",
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71030913",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "140",
+        "through": true,
+        "x": 1185,
+        "z": 2154
+      }
+    ],
+    "wc": "Oberfläche"
+  },
+  "MP": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71031910",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "145",
+        "through": true,
+        "x": 1037,
+        "z": 1638
+      }
+    ]
+  },
+  "AP": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "Tram"
+    ],
+    "lifts": [
+      {
+        "id": "71030786",
+        "location": "Bahnsteigmitte",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "105",
+        "depth": "140",
+        "through": false,
+        "x": 737,
+        "z": 1022
+      }
+    ],
+    "wc": "Oberfläche"
+  },
+  "HB": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "U-Bahn",
+      "Tram",
+      "Bus",
+      "DB"
+    ],
+    "lifts": [
+      {
+        "id": "71000062",
+        "location": "HB1 nach Bahnsteig U2",
+        "levels": [
+          "Bahnsteig U1",
+          "Bahnsteig U2",
+          "Verteilerebene"
+        ],
+        "door": "85",
+        "width": "140",
+        "depth": "150",
+        "through": false,
+        "x": 879,
+        "z": 335
+      },
+      {
+        "id": "71000063",
+        "location": "HB U2 Bahnsteig nach Verteiler",
+        "levels": [
+          "Bahnsteig U2",
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "80",
+        "width": "140",
+        "depth": "150",
+        "through": false,
+        "x": 842,
+        "z": 356
+      },
+      {
+        "id": "71000064",
+        "location": "HB3, Stadtmission",
+        "levels": [
+          "Königstorpassage/Stadtmission",
+          "Hauptbahnhof Mittelhalle"
+        ],
+        "door": "85",
+        "width": "120",
+        "depth": "150",
+        "through": true,
+        "x": 840,
+        "z": 405
+      }
+    ]
+  },
+  "LO": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000076",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Verteilerebene"
+        ],
+        "door": "120",
+        "width": "150",
+        "depth": "195",
+        "through": false
+      }
+    ]
+  },
+  "WT": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71000086",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "135",
+        "depth": "190",
+        "through": false,
+        "x": 48,
+        "z": -43
+      }
+    ]
+  },
+  "PL": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "U-Bahn",
+      "Tram",
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000099",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Bahnsteig",
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "94",
+        "width": "113",
+        "depth": "220",
+        "through": false,
+        "x": -326,
+        "z": 196
+      },
+      {
+        "id": "71025354",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Bahnsteig",
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "94",
+        "width": "113",
+        "depth": "220",
+        "through": false,
+        "x": -326,
+        "z": 196
+      }
+    ]
+  },
+  "GO": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000103",
+        "location": "Bahnsteigmitte",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "140",
+        "through": false,
+        "x": 1431,
+        "z": 2841
+      }
+    ]
+  },
+  "BS": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71000109",
+        "location": "Bahnsteigmitte",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "140",
+        "through": false,
+        "x": -1396,
+        "z": -288
+      }
+    ]
+  },
+  "MA": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Bike & Ride",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71031831",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "105",
+        "depth": "135",
+        "through": true,
+        "x": -1986,
+        "z": -570
+      }
+    ]
+  },
+  "EB": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71000128",
+        "location": "EB3, A-Kopf",
+        "levels": [
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "132",
+        "through": false,
+        "x": -2600,
+        "z": -863
+      },
+      {
+        "id": "71000127",
+        "location": "EB2, A-Kopf",
+        "levels": [
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "135",
+        "through": true,
+        "x": -2587,
+        "z": -902
+      },
+      {
+        "id": "71000126",
+        "location": "EB1, A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Verteilerebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "132",
+        "through": true,
+        "x": -2606,
+        "z": -884
+      }
+    ]
+  },
+  "MU": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71000136",
+        "location": "MU2, A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "140",
+        "through": true,
+        "x": -3391,
+        "z": -1277
+      },
+      {
+        "id": "71000135",
+        "location": "MU1, A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "140",
+        "through": true,
+        "x": -3387,
+        "z": -1284
+      }
+    ]
+  },
+  "SG": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000140",
+        "location": "SG2, B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "140",
+        "through": false,
+        "x": -4290,
+        "z": -1734
+      },
+      {
+        "id": "71000141",
+        "location": "SG1, B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "140",
+        "through": true,
+        "x": -4298,
+        "z": -1721
+      }
+    ]
+  },
+  "JA": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000146",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "140",
+        "through": true,
+        "x": -5003,
+        "z": -2016
+      }
+    ]
+  },
+  "FH": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "Bus",
+      "DB"
+    ],
+    "lifts": [
+      {
+        "id": "71000157",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "140",
+        "through": true,
+        "x": -5744,
+        "z": -2286
+      }
+    ]
+  },
+  "RF": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000172",
+        "location": "RF2, A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "140",
+        "depth": "160",
+        "through": true,
+        "x": -5900,
+        "z": -3019
+      },
+      {
+        "id": "71000171",
+        "location": "RF1, B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "140",
+        "depth": "160",
+        "through": false,
+        "x": -5927,
+        "z": -3102
+      }
+    ]
+  },
+  "SF": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000177",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "140",
+        "depth": "160",
+        "through": true,
+        "x": -6447,
+        "z": -3385
+      }
+    ]
+  },
+  "KF": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus",
+      "DB"
+    ],
+    "lifts": [
+      {
+        "id": "71000183",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "140",
+        "depth": "210",
+        "through": true,
+        "x": -7348,
+        "z": -3623
+      }
+    ],
+    "wc": "Oberfläche"
+  },
+  "HF": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000192",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "130",
+        "depth": "210",
+        "through": true,
+        "x": -8177,
+        "z": -3381
+      }
+    ]
+  },
+  "FL": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000268",
+        "location": "FL2, B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "176",
+        "depth": "234",
+        "through": true,
+        "x": 628,
+        "z": -4895
+      },
+      {
+        "id": "71000267",
+        "location": "FL1, A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "176",
+        "depth": "234",
+        "through": true,
+        "x": 561,
+        "z": -4901
+      }
+    ],
+    "wc": "im Flughafen"
+  },
+  "ZI": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000263",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "110",
+        "depth": "158",
+        "through": true,
+        "x": 2552,
+        "z": 11287
+      }
+    ]
+  },
+  "HH": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Bike & Ride",
+      "Park & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71002664",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene",
+          "Parkhaus"
+        ],
+        "door": "89",
+        "width": "120",
+        "depth": "162",
+        "through": true,
+        "x": 2881,
+        "z": -3154
+      }
+    ],
+    "wc": "Südseite Parkhaus"
+  },
+  "NO": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Bike & Ride",
+      "Fahrradbox",
+      "Taxi",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus",
+      "DB"
+    ],
+    "lifts": [
+      {
+        "id": "71000255",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "132",
+        "depth": "151",
+        "through": true,
+        "x": 2495,
+        "z": -2491
+      }
+    ]
+  },
+  "SH": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000249",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "145",
+        "through": true,
+        "x": 2217,
+        "z": -1647
+      }
+    ]
+  },
+  "RE": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71000245",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "145",
+        "through": true,
+        "x": 1682,
+        "z": -1218
+      }
+    ]
+  },
+  "RA": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "Tram",
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000241",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "80",
+        "width": "110",
+        "depth": "140",
+        "through": false,
+        "x": 1416,
+        "z": -793
+      }
+    ]
+  },
+  "WW": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Tram"
+    ],
+    "lifts": [
+      {
+        "id": "71000235",
+        "location": "Bahnsteigmitte",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "80",
+        "width": "110",
+        "depth": "155",
+        "through": true,
+        "x": 1221,
+        "z": -278
+      }
+    ]
+  },
+  "OP": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71000228",
+        "location": "OP2 an der Stadtmauer",
+        "levels": [
+          "Übergang Stadtgraben",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "120",
+        "depth": "140",
+        "through": false,
+        "x": 353,
+        "z": 321
+      },
+      {
+        "id": "71000227",
+        "location": "OP1 Bahnsteigmitte",
+        "levels": [
+          "Bahnsteig",
+          "Übergang Stadtgraben"
+        ],
+        "door": "90",
+        "width": "165",
+        "depth": "160",
+        "through": false,
+        "x": 353,
+        "z": 347
+      }
+    ]
+  },
+  "RO": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "Bus",
+      "DB"
+    ],
+    "lifts": [
+      {
+        "id": "71031149",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "160",
+        "depth": "215",
+        "through": false,
+        "x": -1099,
+        "z": 641
+      }
+    ],
+    "wc": "Oberfläche"
+  },
+  "SL": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71032766",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "135",
+        "through": true,
+        "x": -1458,
+        "z": 1273
+      }
+    ]
+  },
+  "SC": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus",
+      "DB"
+    ],
+    "lifts": [
+      {
+        "id": "71031940",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "90",
+        "width": "110",
+        "depth": "140",
+        "through": false,
+        "x": -1553,
+        "z": 1716
+      }
+    ]
+  },
+  "HM": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000207",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "85",
+        "width": "110",
+        "depth": "140",
+        "through": false,
+        "x": -1880,
+        "z": 2322
+      }
+    ]
+  },
+  "RB": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Bike & Ride",
+      "Park & Ride",
+      "Taxi",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000201",
+        "location": "RB1, A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "85",
+        "width": "110",
+        "depth": "140",
+        "through": true,
+        "x": -2753,
+        "z": 3229
+      },
+      {
+        "id": "71002666",
+        "location": "RB2, Parkhaus",
+        "levels": [
+          "Parkhaus",
+          "Parkebene",
+          "Parkebene"
+        ],
+        "door": "",
+        "width": "",
+        "depth": "",
+        "through": false,
+        "x": -2667,
+        "z": 3216
+      }
+    ]
+  },
+  "NW": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71033906",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene (stadtauswärts)"
+        ],
+        "door": "100",
+        "width": "125",
+        "depth": "210",
+        "through": true,
+        "x": -1123,
+        "z": -1758
+      },
+      {
+        "id": "71033907",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene (stadteinwärts)"
+        ],
+        "door": "100",
+        "width": "125",
+        "depth": "210",
+        "through": true,
+        "x": -1055,
+        "z": -1733
+      }
+    ]
+  },
+  "KN": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71033905",
+        "location": "Bahnsteigmitte",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "125",
+        "depth": "200",
+        "through": true,
+        "x": -444,
+        "z": -1561
+      }
+    ]
+  },
+  "FE": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Barrierefreies WC",
+      "Bike & Ride",
+      "Taxi",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Tram",
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71002909",
+        "location": "Bahnsteigmitte",
+        "levels": [
+          "Bahnsteig",
+          "Verteilerebene",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "125",
+        "depth": "205",
+        "through": true,
+        "x": 100,
+        "z": -1389
+      }
+    ],
+    "wc": "Oberfläche"
+  },
+  "KA": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71002908",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "125",
+        "depth": "210",
+        "through": true,
+        "x": 599,
+        "z": -1484
+      }
+    ]
+  },
+  "MF": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000285",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "130",
+        "depth": "223",
+        "through": true,
+        "x": 1106,
+        "z": -1481
+      }
+    ]
+  },
+  "SB": {
+    "features": [
+      "Aufzug",
+      "Bike & Ride",
+      "Ticketautomat"
+    ],
+    "connections": [],
+    "lifts": [
+      {
+        "id": "71000280",
+        "location": "A-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "130",
+        "depth": "210",
+        "through": true,
+        "x": -1885,
+        "z": 891
+      }
+    ]
+  },
+  "GA": {
+    "features": [
+      "Aufzug",
+      "WC",
+      "Bike & Ride",
+      "Ticketautomat",
+      "Verkaufsstelle"
+    ],
+    "connections": [
+      "Bus"
+    ],
+    "lifts": [
+      {
+        "id": "71000272",
+        "location": "B-Kopf",
+        "levels": [
+          "Bahnsteig",
+          "Straßenebene"
+        ],
+        "door": "100",
+        "width": "125",
+        "depth": "210",
+        "through": true,
+        "x": -2476,
+        "z": 1216
+      }
+    ]
+  },
+  "GR": {
+    "features": [
+      "Aufzug",
+      "Ticketautomat"
+    ],
+    "connections": [],
+    "lifts": []
+  }
+}

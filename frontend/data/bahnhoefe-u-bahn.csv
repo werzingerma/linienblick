@@ -1,0 +1,58 @@
+linie;ort;u-bahnhof_lang;u-bahnhof_kurz;aufzug;toilette;lage_toilette;behindertengerechte_toilette;bike&ride;fahrradbox;park&ride;taxistand;fahrkartenautomat;verkaufsstelle;umsteigemöglichkeit U-Bahn;umsteigemöglichkeit Tram;umsteigemöglichkeit Bus;umsteigemöglichkeit DB
+U1;Nürnberg;Langwasser Süd;LS;x;x;Oberfläche;;x;;x;;x;x;;;x;
+U1;Nürnberg;Gemeinschaftshaus;GE;x;;;;x;;;;x;;;;;
+U1;Nürnberg;Langwasser Mitte;LM;x;;;;x;;;x;x;x;;;x;
+U1;Nürnberg;Scharfreiterring;SR;x;;;;x;;;;x;;;;x;
+U1;Nürnberg;Langwasser Nord;LN;x;;;;x;;;;x;x;;;;
+U1;Nürnberg;Messe;ME;x;x;;x;;;;x;x;;;;;
+U1;Nürnberg;Bauernfeindstr.;BA;x;;;;x;x;x;;x;x;;;;
+U1;Nürnberg;Hasenbuck;HA;x;;;;x;;;x;x;x;;;;
+U1;Nürnberg;Frankenstr.;FR;x;x;Oberfläche;;x;;;x;x;x;;x;x;
+U1;Nürnberg;Maffeiplatz;MP;x;;;;x;;;;x;;;;;
+U1;Nürnberg;Aufseßplatz;AP;x;x;Oberfläche;;x;;;x;x;x;;x;;
+U1;Nürnberg;Hauptbahnhof;HB;x;x;;x;x;;;x;x;x;x;x;x;x
+U1;Nürnberg;Lorenzkirche;LO;x;x;;x;;;;;x;x;;;x;
+U1;Nürnberg;Weißer Turm;WT;x;x;;x;x;;;x;x;x;;;;
+U1;Nürnberg;Plärrer;PL;x;x;;x;x;;;x;x;x;x;x;x;
+U1;Nürnberg;Gostenhof;GO;x;;;;x;;;x;x;;;;x;
+U1;Nürnberg;Bärenschanze;BS;x;;;;x;;;;x;;;;;
+U1;Nürnberg;Maximilianstr.;MA;x;x;;;x;;;;x;x;;;x;
+U1;Nürnberg;Eberhardshof;EB;x;;;;x;;;x;x;x;;;;
+U1;Nürnberg;Muggenhof;MU;x;;;;x;;;;x;;;;;
+U1;Nürnberg;Stadtgrenze;SG;x;;;;x;;;;x;;;;x;
+U1;Fürth;Jakobinenstr.;JA;x;;;;x;;;x;x;;;;x;
+U1;Fürth;Fürth Hauptbahnhof;FH;x;x;;x;x;;;x;x;x;;;x;x
+U1;Fürth;Rathaus;RF;x;;;;x;;;x;x;;;;x;
+U1;Fürth;Stadthalle;SF;x;;;;x;;;;x;;;;x;
+U1;Fürth;Klinikum;KF;x;x;Oberfläche;x;x;;;x;x;;;;x;x
+U1;Fürth;Hardhöhe;HF;x;;;;x;;;x;x;;;;x;
+U2;Nürnberg;Flughafen;FL;x;x;im Flughafen;x;x;;;x;x;x;;;x;
+U2;Nürnberg;Ziegelstein;ZI;x;;;;x;;;x;x;;;;x;
+U2;Nürnberg;Herrnhütte;HH;x;x;Südseite Parkhaus;x;x;;x;;x;;;;x;
+U2;Nürnberg;Nordostbahnhof;NO;x;x;;x;x;x;;x;x;;;;x;x
+U2;Nürnberg;Schoppershof;SH;x;;;;x;;;;x;;;;x;
+U2;Nürnberg;Rennweg;RE;x;;;;x;;;;x;;;;;
+U2;Nürnberg;Rathenauplatz;RA;x;x;;x;x;;;x;x;x;;x;x;
+U2;Nürnberg;Wöhrder Wiese;WW;x;;;;x;;;;x;;;x;;
+U2;Nürnberg;Hauptbahnhof;HB;x;x;;x;x;;;x;x;x;x;x;x;x
+U2;Nürnberg;Opernhaus;OP;x;;;;x;;;x;x;;;;;
+U2;Nürnberg;Plärrer;PL;x;x;;x;x;;;x;x;x;x;x;x;
+U2;Nürnberg;Rothenburger Str.;RO;x;x;Oberfläche;x;x;;;x;x;x;;;x;x
+U2;Nürnberg;St. Leonhard;SL;x;;;;x;;;;x;;;;;
+U2;Nürnberg;Schweinau;SC;x;;;;x;;;;x;;;;x;x
+U2;Nürnberg;Hohe Marter;HM;x;;;;x;;;x;x;;;;x;
+U2;Nürnberg;Röthenbach;RB;x;x;;x;x;;x;x;x;x;;;x;
+U3;Nürnberg;Nordwestring;NW;x;;;;x;;;;x;;;;x;
+U3;Nürnberg;Klinikum Nord;KN;x;;;;x;;;x;x;;;;x;
+U3;Nürnberg;Friedrich-Ebert-Platz;FE;x;x;Oberfläche;x;x;;;x;x;;;x;x;
+U3;Nürnberg;Kaulbachplatz;KA;x;;;;x;;;;x;;;;;
+U3;Nürnberg;Maxfeld;MF;x;;;;x;;;;x;;;;x;
+U3;Nürnberg;Rathenauplatz;RA;x;x;;x;x;;;x;x;x;;x;x;
+U3;Nürnberg;Wöhrder Wiese;WW;x;;;;x;;;;x;;;x;;
+U3;Nürnberg;Hauptbahnhof;HB;x;x;;x;x;;;x;x;x;x;x;x;x
+U3;Nürnberg;Opernhaus;OP;x;;;;x;;;x;x;;;;;
+U3;Nürnberg;Plärrer;PL;x;x;;x;x;;;x;x;x;x;x;x;
+U3;Nürnberg;Rothenburger Str.;RO;x;x;Oberfläche;x;x;;;x;x;x;;;x;x
+U3;Nürnberg;Sündersbühl;SB;x;;;;x;;;;x;;;;;
+U3;Nürnberg;Gustav-Adolf-Str.;GA;x;x;;;x;;;;x;x;;;x;
+U3;Nürnberg;Großreuth b. Schw.;GR;x;;;;;;;;x;;;;;

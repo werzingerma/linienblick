@@ -1,0 +1,74 @@
+aufzug_nr_SAP_code;ort;u-bahnhof_lang;u-bahnhof_kurz;lage_aufzug;efa_nr_bhf;standort_von;standort_nach_1;standort_nach_2;standort_nach_3;lichte_breite_aufzugstuer_cm;breite_kabine_cm;tiefe_kabine_cm;durchlader;koordinate_breite;koordinate-laenge
+71030786;Nürnberg;Aufseßplatz;AP;Bahnsteigmitte;534;Bahnsteig;Straßenebene;;;90;105;140;;49,440806;11,080173
+71000109;Nürnberg;Bärenschanze;BS;Bahnsteigmitte;702;Bahnsteig;Straßenebene;;;90;110;140;;49,452587;11,050733
+71000020;Nürnberg;Bauernfeindstraße;BA;B-Kopf;1550;Bahnsteig;Straßenebene;;;90;110;150;x;49,417388;11,107285
+71000128;Nürnberg;Eberhardshof;EB;EB3, A-Kopf;1103;Verteilerebene;Straßenebene;;;90;110;132;;49,457760;11,034109
+71000127;Nürnberg;Eberhardshof;EB;EB2, A-Kopf;1103;Verteilerebene;Straßenebene;;;90;110;135;x;49,458111;11,034287
+71000126;Nürnberg;Eberhardshof;EB;EB1, A-Kopf;1103;Bahnsteig;Verteilerebene;;;90;110;132;x;49,457945;11,034032
+71000268;Nürnberg;Flughafen;FL;FL2, B-Kopf;1391;Bahnsteig;Straßenebene;;;100;176;234;x;49,494020;11,078671
+71000267;Nürnberg;Flughafen;FL;FL1, A-Kopf;1391;Bahnsteig;Straßenebene;;;100;176;234;x;49,494068;11,077749
+71030913;Nürnberg;Frankenstraße;FR;B-Kopf;561;Bahnsteig;Straßenebene;;;90;110;140;x;49,430633;11,086353
+71002909;Nürnberg;Friedrich-Ebert-Platz;FE;Bahnsteigmitte;232;Bahnsteig;Verteilerebene;Straßenebene;;100;125;205;x;49,462490;11,071376
+71000192;Fürth;Fürth Hardhöhe;HF;B-Kopf;2390;Bahnsteig;Straßenebene;;;100;130;210;x;49,480401;10,957135
+71000157;Fürth;Fürth Hauptbahnhof;FH;B-Kopf;2110;Bahnsteig;Verteilerebene;Straßenebene;;90;110;140;x;49,470557;10,990716
+71000146;Fürth;Fürth Jakobinenstraße;JA;A-Kopf;2171;Bahnsteig;Verteilerebene;Straßenebene;;90;110;140;x;49,468131;11,000941
+71000183;Fürth;Fürth Klinikum;KF;B-Kopf;2180;Bahnsteig;Straßenebene;;;100;140;210;x;49,482575;10,968582
+71000172;Fürth;Fürth Rathaus;RF;RF2, A-Kopf;2164;Bahnsteig;Straßenebene;;;100;140;160;x;49,477146;10,988566
+71000171;Fürth;Fürth Rathaus;RF;RF1, B-Kopf;2164;Bahnsteig;Straßenebene;;;100;140;160;;49,477894;10,988191
+71000177;Fürth;Fürth Stadthalle;SF;B-Kopf;2130;Bahnsteig;Straßenebene;;;100;140;160;x;49,480436;10,981017
+71032035;Nürnberg;Gemeinschaftshaus;GE;B-Kopf;1506;Bahnsteig;Straßenebene;;;90;110;145;x;49,401521;11,135577
+71000103;Nürnberg;Gostenhof;GO;Bahnsteigmitte;703;Bahnsteig;Straßenebene;;;90;110;140;;49,424451;11,089754
+71000272;Nürnberg;Gustav-Adolf-Straße;GA;B-Kopf;654;Bahnsteig;Straßenebene;;;100;125;210;x;49,439062;11,035820
+71031148;Nürnberg;Hasenbuck;HA;B-Kopf;1701;Bahnsteig;Verteilerebene;Straßenebene;;90;110;140;x;49,424451;11,089754
+71002664;Nürnberg;Herrnhütte;HH;B-Kopf;1324;Bahnsteig;Straßenebene;Parkhaus;;89;120;162;x;49,478365;11,109763
+71000207;Nürnberg;Hohe Marter;HM;A-Kopf;1902;Bahnsteig;Straßenebene;;;85;110;140;;49,429119;11,044052
+71002908;Nürnberg;Kaulbachplatz;KA;A-Kopf;250;Bahnsteig;Straßenebene;;;100;125;210;x;49,463348;11,078274
+71033905;Nürnberg;Klinikum-Nord;KN;Bahnsteigmitte;258;Bahnsteig;Straßenebene;;;100;125;200;x;49,464040;11,063873
+71000012;Nürnberg;Langwasser Mitte;LM;A-Kopf;1567;Bahnsteig;Straßenebene;;;90;110;140;;49,404655;11,131908
+71000016;Nürnberg;Langwasser Nord;LN;B-Kopf;1503;Bahnsteig;Straßenebene;;;90;110;142;x;49,412830;11,120964
+71031830;Nürnberg;Langwasser Süd;LS;A-Kopf;1507;Bahnsteig;Straßenebene;;;90;110;150;x;49,398470;11,140941
+71000076;Nürnberg;Lorenzkirche;LO;B-Kopf;511;Bahnsteig;Verteilerebene;;;120;150;195;;;
+71031910;Nürnberg;Maffeiplatz;MP;A-Kopf;503;Bahnsteig;Verteilerebene;Straßenebene;;90;110;145;x;49,435273;11,084315
+71000285;Nürnberg;Maxfeld;MF;B-Kopf;331;Bahnsteig;Straßenebene;;;100;130;223;x;49,463320;11,085259
+71031831;Nürnberg;Maximilianstraße;MA;A-Kopf;701;Bahnsteig;Straßenebene;;;90;105;135;x;49,455128;11,042591
+71000018;Nürnberg;Messe;ME;B-Kopf;1502;Bahnsteig;Straßenebene;;;90;110;130;x;49,415880;11,113765
+71000136;Nürnberg;Muggenhof;MU;MU2, A-Kopf;1102;Bahnsteig;Straßenebene;;;90;110;140;x;49,461479;11,023192
+71000135;Nürnberg;Muggenhof;MU;MU1, A-Kopf;1102;Bahnsteig;Straßenebene;;;90;110;140;x;49,461549;11,023246
+71000255;Nürnberg;Nordostbahnhof;NO;A-Kopf;1335;Bahnsteig;Verteilerebene;Straßenebene;;90;132;151;x;49,472398;11,104431
+71033906;Nürnberg;Nordwestring;NW;A-Kopf;275;Bahnsteig;Straßenebene (stadtauswärts);;;100;125;210;x;49,465810;11,054505
+71033907;Nürnberg;Nordwestring;NW;B-Kopf;275;Bahnsteig;Straßenebene (stadteinwärts);;;100;125;210;x;49,465583;11,055443
+71000062;Nürnberg;Nürnberg Hauptbahnhof;HB;HB1 nach Bahnsteig U2;510;Bahnsteig U1;Bahnsteig U2;Verteilerebene;;85;140;150;;49,446988;11,082137
+71000063;Nürnberg;Nürnberg Hauptbahnhof;HB;HB U2 Bahnsteig nach Verteiler;510;Bahnsteig U2;Verteilerebene;Straßenebene;;80;140;150;;49,446797;11,081617
+71000064;Nürnberg;Nürnberg Hauptbahnhof;HB;HB3, Stadtmission;510;Königstorpassage/Stadtmission;Hauptbahnhof Mittelhalle;;;85;120;150;x;49,446358;11,081601
+71000228;Nürnberg;Opernhaus;OP;OP2 an der Stadtmauer;505;Übergang Stadtgraben;Straßenebene;;;90;120;140;;49,447112;11,074873
+71000227;Nürnberg;Opernhaus;OP;OP1 Bahnsteigmitte;505;Bahnsteig;Übergang Stadtgraben;;;90;165;160;;49,446882;11,074873
+71000099;Nürnberg;Plärrer 1;PL;A-Kopf;704;Bahnsteig;Bahnsteig;Verteilerebene;Straßenebene;94;113;220;;49,448242;11,065496
+71025354;Nürnberg;Plärrer 2;PL;A-Kopf;704;Bahnsteig;Bahnsteig;Verteilerebene;Straßenebene;94;113;220;;49,448242;11,065496
+71000241;Nürnberg;Rathenauplatz;RA;A-Kopf;332;Bahnsteig;Straßenebene;;;80;110;140;;49,457127;11,089540
+71000245;Nürnberg;Rennweg;RE;B-Kopf;340;Bahnsteig;Straßenebene;;;90;110;145;x;49,460949;11,093220
+71000201;Nürnberg;Röthenbach;RB;RB1, A-Kopf;1970;Bahnsteig;Verteilerebene;Straßenebene;;85;110;140;x;49,420962;11,032003
+71002666;Nürnberg;Röthenbach;RB;RB2, Parkhaus;1970;Parkhaus;Parkebene;Parkebene;;;;;;49,421086;11,033193
+71031149;Nürnberg;Rothenburger Straße;RO;B-Kopf;710;Bahnsteig;Verteilerebene;Straßenebene;;100;160;215;;49,444238;11,054832
+71000014;Nürnberg;Scharfreiterring;SR;SR1, A-Kopf;1504;Bahnsteig;Straßenebene;;;90;110;150;x;49,408362;11,126962
+71000289;Nürnberg;Scharfreiterring;SR;SR2, A-Kopf;1504;Bahnsteig;Straßenebene;;;90;110;150;x;49,408328;11,126833
+71000249;Nürnberg;Schoppershof;SH;A-Kopf;341;Bahnsteig;Straßenebene;;;90;110;145;x;49,464812;11,100601
+71031940;Nürnberg;Schweinau;SC;A-Kopf;601;Bahnsteig;Straßenebene;;;90;110;140;;49,434569;11,048559
+71032766;Nürnberg;St. Leonhard;SL;B-Kopf;602;Bahnsteig;Straßenebene;;;90;110;135;x;49,438551;11,049876
+71000140;Nürnberg;Stadtgrenze;SG;SG2, B-Kopf;1101;Bahnsteig;Straßenebene;;;90;110;140;;49,465590;11,010792
+71000141;Nürnberg;Stadtgrenze;SG;SG1, B-Kopf;1101;Bahnsteig;Straßenebene;;;90;110;140;x;49,465477;11,010682
+71000280;Nürnberg;Sündersbühl;SB;A-Kopf;1120;Bahnsteig;Straßenebene;;;100;130;210;x;49,441992;11,043985
+71000086;Nürnberg;Weißer Turm;WT;A-Kopf;101;Bahnsteig;Verteilerebene;Straßenebene;;100;135;190;;49,450383;11,070668
+71000235;Nürnberg;Wöhrder Wiese;WW;Bahnsteigmitte;333;Bahnsteig;Straßenebene;;;80;110;155;x;49,452497;11,086857
+71000263;Nürnberg;Ziegelstein;ZI;B-Kopf;1320;Bahnsteig;Straßenebene;;;100;110;158;x;49,348506;11,105225
+;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;
+;;;;;;;;;;;;;;;

@@ -1,0 +1,146 @@
+<!doctype html><html lang="de"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linienblick · U-Bahn und Tram · Nürnberg und Fürth</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#15293e;--muted:#586978;--blue:#065adc;--red:#ed4f3d;--shadow:0 6px 24px #162b4620,0 1px 3px #162b4614;--g:22px}
+body{margin:0;overflow:hidden;font:14px/1.35 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#dce4e2;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:0;touch-action:manipulation}
+button:hover,select:hover{color:var(--blue)}button:active{scale:.98}
+svg{display:block;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#scene,#labels,#shade{position:fixed;inset:0;touch-action:none}
+#scene{width:100%;height:100%;display:block;cursor:grab}#scene:active{cursor:grabbing}
+#shade,#labels{pointer-events:none}
+#shade{background:linear-gradient(180deg,#bed5e435,transparent 17%,transparent 80%,#19344812)}
+.panel{position:fixed;background:#fffffff7;border:1px solid #fff;box-shadow:var(--shadow);border-radius:16px}
+#brand,#live,.flex,.icon,.row,#bottom,.destination{display:flex;align-items:center}
+#brand{top:var(--g);left:var(--g);padding:11px 15px 11px 11px;gap:12px}
+
+strong,h1,h2,p{margin:0}h1{font-size:19px;letter-spacing:-.7px;line-height:1.2}
+small{font-size:12px;color:var(--muted)}
+#live{top:var(--g);right:var(--g);padding:7px;gap:10px;border-radius:14px}
+#feed{margin-left:7px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650}
+#feed:before{content:'';background:#de8717;width:8px;height:8px;border-radius:100%;box-shadow:0 0 0 4px #fcab301e}
+#feed.offline:before{background:#ce3737;box-shadow:0 0 0 4px #ce37371c}
+#feed.ok:before{background:#0fa678;box-shadow:0 0 0 4px #14a4741c}
+#clock{font-weight:620;font-size:15px}
+.icon{justify-content:center;width:39px;height:39px;flex-shrink:0;border-radius:10px}
+.icon:hover{background:#f0f5fa}
+.separator{height:22px;background:#dce2e7;width:1px}
+#side{right:var(--g);bottom:146px;padding:4px;display:grid;gap:3px}
+#side .icon{width:40px;height:40px}
+#side hr{border:0;border-top:1px solid #dde4ee;margin:0 6px}
+#compass svg{stroke:none;width:24px;height:24px}
+#tilt{font-weight:740;font-size:14px}
+#card{left:var(--g);bottom:146px;width:330px;padding:16px 18px 12px}
+.eyebrow{font-size:10px;letter-spacing:1.55px;color:var(--muted);font-weight:750;text-transform:uppercase}
+h2{font-size:24px;font-weight:700;letter-spacing:-.8px;line-height:1.15;margin:4px 0 12px}
+#picker{position:relative;flex:1;min-width:0}
+#select{position:absolute;inset:0;width:100%;opacity:0}
+#picker:focus-within{outline:2px solid #276aff}
+#picker .flex{gap:7px}
+#picker svg{width:17px;margin-top:-5px}
+#close{background:#f0f4f7;margin-left:6px}
+.row{width:100%;justify-content:space-between;border-top:1px solid #e1e6eb;padding:10px 0 8px;gap:6px;text-align:left;font-weight:600;min-height:44px}
+.row svg{width:18px;height:18px;color:var(--blue);margin-right:8px}
+.row b{color:var(--blue);font-size:15px;white-space:nowrap}
+.row[disabled]{cursor:default;color:inherit}
+#note{margin-top:5px;font-size:11px;color:var(--muted)}
+#bottom{left:var(--g);right:var(--g);bottom:32px;height:94px;padding:12px 14px;gap:19px}
+#timeline{position:relative;flex:1;height:100%;margin:0 32px}
+#timeline:before{content:'';position:absolute;top:50%;height:4px;background:var(--blue);width:100%;transform:translateY(-50%)}
+
+
+
+
+.dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:3.85%;height:38px;display:grid;place-items:center}
+.dot:before{content:'';box-sizing:border-box;border:2px solid var(--blue);background:#fff;border-radius:50%;width:11px;height:11px}
+.dot.selected:before,.dot:hover:before{background:var(--blue);border:3px solid white;box-shadow:0 0 0 2px var(--blue);width:16px;height:16px}
+.dot span{position:absolute;white-space:nowrap;font-size:12px;font-weight:600;top:34px}
+.dot.selected span{color:var(--blue)}
+.dot:first-child span{left:50%;transform:translateX(-22%)}
+.dot:last-of-type span{right:50%;transform:translateX(20%)}
+.mini{position:absolute;top:50%;height:8px;width:17px;border-radius:3px;box-shadow:0 0 0 1px white;background:var(--red);cursor:pointer}
+.mini:hover{background:#a51b12}
+.mini:after{content:'';position:absolute;inset:-4px -2px}
+.mini.selected{background:#172b44;box-shadow:0 0 0 2px #fca78b}
+#credits{position:fixed;bottom:5px;right:var(--g);border-radius:6px;font-size:10px;color:#32485c;padding:2px 6px;background:#ffffffe6}
+a{color:inherit}#credits a{text-decoration:none}
+#labels>*{position:absolute;left:0;top:0;will-change:transform}
+.place{pointer-events:auto;font-weight:680;white-space:nowrap;border-radius:8px;background:#fffffff5;padding:6px 10px;font-size:13px;box-shadow:0 2px 7px #122d4e2b}
+.place.active,.place:hover{background:var(--blue);color:white}
+.place:after{content:'';position:absolute;top:100%;left:50%;border:5px solid transparent;border-top-color:white;transform:translateX(-50%)}
+.place.active:after,.place:hover:after{border-top-color:var(--blue)}
+.region{color:#516778;font-size:12px;font-weight:700;text-shadow:0 1px 2px white,0 0 4px white,0 0 8px white;text-transform:uppercase;letter-spacing:3px;white-space:nowrap}
+#hint{position:fixed;background:var(--ink);color:white;left:50%;top:92px;transform:translateX(-50%);padding:8px 14px;border-radius:9px;white-space:nowrap}
+dialog{color-scheme:only light;background:#fff;max-width:min(410px,92vw);padding:24px;border:0;border-radius:18px;box-shadow:var(--shadow);color:var(--ink)}
+dialog::backdrop{background:#182c4070}dialog p{margin:12px 0}dialog button{background:var(--blue);color:white;padding:10px 14px;border-radius:10px;font-weight:650}dialog button:hover{color:white;background:#074db5}
+#loading{position:fixed;inset:0;background:#f2f6f7;display:grid;place-items:center;font-size:17px;font-weight:600;text-align:center;padding:30px}
+[hidden]{display:none!important}
+@media(max-width:1020px){:root{--g:13px}.dot span{font-size:11px}.dot:not(.major) span{display:none}#bottom{gap:7px;padding:8px}}
+@media(max-width:620px){
+:root{--g:10px}#brand{gap:8px;padding:7px 10px 7px 7px}h1{font-size:16px}#brand small{font-size:10px}
+#live{gap:6px;padding:5px}#clock{display:none}#live .separator{display:none}#live .icon{width:32px}
+#bottom{height:64px;bottom:27px;gap:5px}#card{bottom:102px;width:min(calc(100vw - 83px),325px);padding:12px 14px 9px}
+#side{bottom:102px}#side .icon{width:36px;height:36px}
+.dot:before{width:6px;height:7px;border-width:1.5px}
+.dot span{font-size:10px;top:31px}.dot:not(:first-child):not(:last-of-type) span{display:none}
+.mini{width:8px;height:5px}#timeline{margin:0 17px;transform:translateY(-4px)}
+h2{font-size:20px;margin:3px 0 8px}.row{font-size:13px;min-height:37px;padding:7px 0}.row b{font-size:13px}.place{font-size:11px}
+#note{font-size:10px}#credits{font-size:9px}.region{font-size:10px}#feed{font-size:11px}
+}
+@media(max-height:560px){#bottom{display:none}#side,#card{bottom:26px}#brand{padding:5px 9px}#side .icon{height:32px}}
+#brand{padding:10px 12px 10px 16px;gap:16px}
+#switch{display:flex;gap:5px}
+#switch button{font-weight:780;font-size:16px;background:color-mix(in srgb,var(--line) 10%,white);color:var(--line);width:45px;height:39px;border-radius:9px}
+#switch button[aria-pressed=true],#switch button:hover{background:var(--line);color:white}
+#kicker{color:var(--blue)}
+.place{display:flex;align-items:center;gap:6px;padding:5px 8px}
+.badges{display:flex;gap:2px}
+.badges b{background:var(--line);font-size:10px;line-height:16px;border-radius:4px;padding:0 3px;color:white}
+.place.active .badges b{outline:1px solid #ffffff95}
+.dot{width:var(--space)}
+@media(max-width:620px){
+#brand{display:block;padding:7px 8px;border-radius:13px}#brand small{display:none}#brand h1{margin:0 2px 6px}
+#switch button{width:38px;height:31px;font-size:14px;border-radius:7px}
+#credits{font-size:8px}.badges b{font-size:9px;line-height:14px}
+}
+.trainTag{color:white;display:flex;align-items:center;justify-content:center;gap:3px;pointer-events:auto;font-size:10px;line-height:16px;border:1.5px solid white;padding:0 4px;box-shadow:0 1px 5px #122d4e45;border-radius:6px}
+.trainTag:hover{color:white;box-shadow:0 0 0 2px var(--ink)}
+.trainTag svg{height:12px;width:12px;stroke-width:3}
+STATION_CSS
+</style></head>
+<body>
+<canvas id="scene" aria-label="Interaktive 3D-Karte für U-Bahn und Straßenbahn"></canvas><div id="shade"></div><div id="labels"></div>
+<header id="brand" class="panel"><div><h1>Linienblick</h1><small>Fürth · Nürnberg</small></div><div><nav id="modes" aria-label="Verkehrsmittel"><button id="showSubway" aria-pressed="true">U-Bahn</button><button id="showTram" aria-pressed="false">Tram</button></nav><nav id="switch" aria-label="Linie wählen"><button id="U1" style="--line:#095bde">U1</button><button id="U2" style="--line:#cf293f">U2</button><button id="U3" style="--line:#007e78">U3</button><button hidden id="4" style="--line:#9b3890">4</button><button hidden id="5" style="--line:#006d9c">5</button><button hidden id="6" style="--line:#287443">6</button><button hidden id="7" style="--line:#b64916">7</button><button hidden id="8" style="--line:#b32749">8</button><button hidden id="10" style="--line:#5b51b5">10</button><button hidden id="11" style="--line:#007772">11</button></nav></div></header>
+<div id="live" class="panel"><button id="feed" aria-live="polite" title="Live-Status und Datenquelle">Lädt …</button><strong id="clock"></strong><div class="separator"></div><button id="info" class="icon" title="Hilfe und Quellen"></button></div>
+WAY_UI
+<section id="card" class="panel"><div class="flex"><div id="picker"><div id="kicker" class="eyebrow"></div><div class="flex"><h2 id="title"></h2><i id="chevron"></i></div><select id="select" aria-label="Station wählen"></select></div><button class="icon" id="close" title="Karte zentrieren"></button></div>
+<div id="rows"></div>
+<div id="stationActions"><button id="open-departures">Alle Abfahrten</button><button id="open-messages">Hinweise</button><button id="open-facilities">Bahnhof</button></div><div id="cardFoot"><div id="note"></div><button id="connect">Anschlüsse →</button></div></section>
+<nav id="side" class="panel"><button class="icon" id="compass" title="Nach Norden ausrichten"></button><button class="icon" id="tilt" title="Perspektive wechseln">2D</button><hr><button class="icon" id="plus" title="Vergrößern"></button><button class="icon" id="minus" title="Verkleinern"></button><hr><button id="fit" class="icon" title="Gesamtes Netz zeigen"></button></nav>
+<section id="bottom" class="panel"><div id="timeline" aria-label="Linienverlauf"></div></section>
+<div id="credits">Positionen geschätzt · <a href="https://geodaten.bayern.de/">BVV</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://opendata.vag.de/dataset/api-echtzeitauskunft">VAG Nürnberg</a></div>
+<div id="hint" hidden></div>
+<dialog id="stationDialog" aria-labelledby="sheetTitle">
+<div class="sheetHead"><div><small id="sheetStamp"></small><h2 id="sheetTitle"></h2></div>
+<button class="icon" id="updateBoard" title="Abfahrten aktualisieren" aria-label="Abfahrten aktualisieren"></button>
+<button class="icon" id="exitStation" title="Schließen" aria-label="Schließen"></button></div>
+<nav id="tabs" aria-label="Bahnhofsdetails"><button id="tab-departures">Abfahrten</button><button id="tab-messages">Hinweise</button><button id="tab-facilities">Bahnhof</button></nav>
+<div id="sheetBody"></div></dialog>
+<dialog id="connections" aria-labelledby="connectionsTitle">
+<div class="sheetHead"><div><small id="connectionStamp"></small><h2 id="connectionsTitle">Anschlüsse</h2></div>
+<button class="icon" id="refreshConnections" aria-label="Aktualisieren"></button>
+<button class="icon" id="exitConnections" aria-label="Schließen"></button></div>
+<div class="connectionFilters">
+<label id="interchange">Umsteigen in<select id="changeStop"></select></label>
+<div id="arrival"></div>
+<label>Verkehrsmittel<select id="transport"><option value="">Alle</option><option value="Bus">Bus</option><option value="Tram">Tram</option><option value="UBahn">U-Bahn</option><option value="SBahn">S-Bahn</option><option value="RBahn">Regionalzug</option></select></label>
+<label>Umsteigezeit<select id="walk"><option value="0" >0 Min.</option><option value="1" >1 Min.</option><option value="2" >2 Min.</option><option value="3" >3 Min.</option><option value="4" selected>4 Min.</option><option value="5" >5 Min.</option><option value="6" >6 Min.</option><option value="7" >7 Min.</option><option value="8" >8 Min.</option><option value="10" >10 Min.</option><option value="12" >12 Min.</option><option value="15" >15 Min.</option></select></label>
+<small>Der Puffer ist die verbleibende Zeit nach dem Umsteigen. Plane deinen Fußweg selbst ein.</small>
+</div><div id="changes"></div></dialog>
+<dialog id="help"><h2>Linienblick</h2><p>Unter „Mein Weg“ speicherst du Hin- und Rückweg auf diesem Gerät. Die Karte vergleicht Losgehzeiten und prüft während der Öffnung deine ausgewählten Fahrten. Oben die Linie wählen, unten zu einer Station springen. Tippe auf einen Zug zum Mitfahren. „Alle Abfahrten“ zeigt die nächsten 30 Minuten für das gewählte Verkehrsmittel. Unter „Anschlüsse“ kannst du auch während einer Mitfahrt deinen Umstieg planen. „Hinweise“ enthält auch Meldungen für Busse und Straßenbahnen. Unter „Bahnhof“ findest du die Ausstattung und Aufzüge.</p><p>Ziehen verschiebt die Karte. Mit Mausrad oder zwei Fingern zoomst du. Mit rechter Maustaste oder zwei Fingern drehst du die Ansicht.</p><p id="details"></p><p>Gleis und Abweichung beziehen sich auf die jeweilige Abfahrt. „Fahrplan“ bedeutet, dass keine Prognose vorliegt. Die Positionen sind zwischen Halten geschätzt. Die Strecke bleibt auch im Tunnel sichtbar. Die gemeinsame Strecke der U2 und U3 ist zur besseren Lesbarkeit aufgefächert. Tramstrecken nach den Fahrten vom 27.12.2026. Abweichende Strecken können fehlen. Die U-Bahn-Modelle G1 und DT3 sind beispielhaft. Für Trams mit bekannter Wagennummer stammen Typ, Länge und Türabstände aus dem VAG-Verzeichnis. Formen, Größen und Farben sind stilisiert. Außerhalb der beiden Stadtzentren sind die Gebäude vereinfacht.</p>
+<p><small>3D-Gebäude der Stadtzentren nach LoD2, bearbeitet. Datenquelle: <a href="https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=lod2">Bayerische Vermessungsverwaltung – www.geodaten.bayern.de</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>). Stadt und Strecke © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>), Auszug via Geofabrik. <a href="https://opendata.vag.de/dataset/bahnhoefe-u-bahn">Ausstattung</a>, <a href="https://opendata.vag.de/dataset/u-bahn-aufzuege">Aufzüge</a>, <a href="https://opendata.vag.de/dataset/fahrzeugtypen-tram">Tramfahrzeuge</a>, Tramhaltestellen und Fahrtdaten © <a href="https://opendata.vag.de/dataset/api-echtzeitauskunft">VAG Verkehrs-Aktiengesellschaft Nürnberg</a>, PULS, <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Für die Animation aufbereitet. Kein offizieller Fahrplan.</small></p><div class="flex" style="gap:10px"><button id="retry">Aktualisieren</button><button id="done">Schließen</button></div></dialog>
+<div id="loading">Linienblick · Stadtmodell wird geladen …</div>
+<script id="data" type="application/octet-stream">CITY_DATA</script>
+<script>MAIN_CODE</script></body></html>

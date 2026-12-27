@@ -1,0 +1,22 @@
+{
+  "name": "linienblick-netz",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node build/train.test.cjs && node build/commute.test.cjs && node build/check.cjs all",
+    "test:way": "node build/way.check.cjs",
+    "build": "node build.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "description": "Interaktive 3D-Karte für U-Bahn und Tram in Nürnberg und Fürth",
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "playwright-core": "^1.56.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "pngjs": "^7.0.0",
+    "prettier": "^3.6.2"
+  }
+}
