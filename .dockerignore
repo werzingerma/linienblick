@@ -1,6 +1,7 @@
 **
 !frontend/
 !frontend/src/**
+!frontend/public/**
 !frontend/data/**
 !frontend/build.cjs
 !frontend/package*.json

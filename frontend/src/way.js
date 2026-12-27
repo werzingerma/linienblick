@@ -11,6 +11,7 @@ import {
   minute,
 } from '../../shared/commute.js';
 import { maxAge } from '../../shared/train.js';
+import { pushSettings } from './push.js';
 import { renderWay } from './wayView.js';
 const $ = (id) => document.getElementById(id);
 const key = 'linienblick.way.v1';
@@ -49,6 +50,7 @@ export function setupWay(routes, current, choose, color) {
   } catch {
     $('storageWarning').hidden = false;
   }
+  const push = HOSTED ? pushSettings(profiles, open) : null;
   function save() {
     try {
       localStorage.setItem(
@@ -149,6 +151,7 @@ export function setupWay(routes, current, choose, color) {
       values[name] = name === 'goal' ? $(id).value : Number($(id).value);
     const cfg = hydrate(values);
     if (!cfg) return;
+    push?.remove(active);
     reset(active);
     profiles[active] = cfg;
     save();
@@ -158,6 +161,7 @@ export function setupWay(routes, current, choose, color) {
   $('wayCancel').onclick = () => open(active);
   $('wayDelete').onclick = () => {
     if (!confirm('Diese gespeicherte Strecke löschen?')) return;
+    push?.remove(active);
     reset(active);
     delete profiles[active];
     save();
@@ -205,8 +209,10 @@ export function setupWay(routes, current, choose, color) {
       ? (cfg.goal
           ? 'Aktiv in den 90 Min. vor ' + cfg.goal + ' Uhr. '
           : 'Aktiv für die ausgewählte Strecke. ') +
-        'Ausfälle und zu knappe Umstiege werden unabhängig vom Grenzwert gemeldet. Die Karte muss geöffnet bleiben.'
+        'Ausfälle und zu knappe Umstiege werden unabhängig vom Grenzwert gemeldet.' +
+        (HOSTED ? '' : ' Die Karte muss geöffnet bleiben.')
       : '';
+    if (push) return push.status(active);
     const supported = !!window.Notification && window.isSecureContext;
     $('notifyWay').hidden = !cfg.alarm || !supported || Notification.permission === 'denied';
     $('notifyWay').textContent = notify ? 'Systemmeldungen deaktivieren' : 'Systemmeldungen erlauben';
@@ -231,6 +237,7 @@ export function setupWay(routes, current, choose, color) {
       $('wayAlarm').focus();
       return;
     }
+    push?.remove(active);
     cfg.alarm = 0;
     state[active].alert = null;
     state[active].sent = null;
@@ -238,23 +245,24 @@ export function setupWay(routes, current, choose, color) {
     settings();
     tick();
   };
-  $('notifyWay').onclick = async () => {
-    if (notify) notify = false;
-    else
-      try {
-        notify = (await Notification.requestPermission()) === 'granted';
-      } catch {
-        notify = false;
-      }
-    save();
-    if (profiles[active]) settings();
-  };
+  if (!push)
+    $('notifyWay').onclick = async () => {
+      if (notify) notify = false;
+      else
+        try {
+          notify = (await Notification.requestPermission()) === 'granted';
+        } catch {
+          notify = false;
+        }
+      save();
+      if (profiles[active]) settings();
+    };
   function alertFor(id, message) {
     const s = state[id];
     s.alert = message;
     if (!message || message.id === s.sent) return;
     s.sent = message.id;
-    if (!notify || window.Notification?.permission !== 'granted') return;
+    if (push || !notify || window.Notification?.permission !== 'granted') return;
     try {
       const n = new Notification('Linienblick · ' + $(id).textContent, {
         body: message.text,

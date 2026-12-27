@@ -81,6 +81,12 @@ fs.writeFileSync(
       'STATION_CSS',
       () => fs.readFileSync('src/station.css', 'utf8') + fs.readFileSync('src/way.css', 'utf8'),
     )
+    .replace(
+      '</head>',
+      process.env.HOSTED === '1'
+        ? '<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="theme-color" content="#15293e"></head>'
+        : '</head>',
+    )
     .replace('WAY_UI', () => fs.readFileSync('src/way.html', 'utf8'))
     .replace('CITY_DATA', gzipSync(JSON.stringify(city)).toString('base64'))
     .replace('MAIN_CODE', () => script)
