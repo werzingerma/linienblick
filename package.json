@@ -1,0 +1,23 @@
+{
+  "name": "linienblick",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test backend/*.test.ts",
+    "api": "node --experimental-strip-types backend/main.ts",
+    "worker": "node --experimental-strip-types worker/main.ts"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^10.3.0",
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/web-push": "^3.6.4",
+    "typescript": "^5.9.3"
+  }
+}

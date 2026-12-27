@@ -62,6 +62,7 @@ const result = esbuild.buildSync({
   entryPoints: ['src/index.js'],
   write: false,
   define: {
+    HOSTED: JSON.stringify(process.env.HOSTED === '1'),
     TRAM_TYPES: JSON.stringify(types),
     TRAM_FLEET: JSON.stringify(fleet),
     TRAM_STOPS: JSON.stringify(tramStops),

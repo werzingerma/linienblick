@@ -4,7 +4,7 @@ COPY frontend/package*.json ./
 RUN npm ci --no-audit --no-fund --omit=dev
 COPY shared/ /app/shared/
 COPY frontend/ ./
-RUN npm run build
+RUN HOSTED=1 npm run build
 
 FROM caddy:2-alpine
 COPY Caddyfile /etc/caddy/Caddyfile

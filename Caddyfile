@@ -6,5 +6,6 @@
         Referrer-Policy no-referrer
     }
     respond /healthz "ok" 200
+    reverse_proxy /api/* api:3000
     file_server
 }

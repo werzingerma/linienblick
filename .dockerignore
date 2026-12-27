@@ -6,6 +6,8 @@
 !frontend/package*.json
 !Caddyfile
 !shared/**
+!backend/**
+!package*.json
 **/node_modules
 **/build
 **/.env*

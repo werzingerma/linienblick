@@ -1,4 +1,7 @@
-const url = 'https://start.vag.de/dm/api/v1/';
+let url = 'https://start.vag.de/dm/api/v1/';
+export function setFeedBase(base) {
+  url = base;
+}
 export const maxAge = 150_000;
 const minute = 60_000;
 export const tripKey = (t) => t.Betriebstag + '-' + t.Fahrtnummer;
