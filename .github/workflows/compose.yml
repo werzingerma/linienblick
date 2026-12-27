@@ -23,6 +23,7 @@ jobs:
       - name: Validate and start
         run: |
           docker compose config --quiet
+          docker compose --env-file .env.example --profile monitoring config --quiet
           docker compose up --build -d --wait --wait-timeout 120
           curl -fsS http://localhost:8080/healthz
           curl -fsS http://localhost:8080/api/health

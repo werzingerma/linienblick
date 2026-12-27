@@ -58,6 +58,14 @@ services:
       interval: 10s
       timeout: 4s
       retries: 5
+  monitoring:
+    profiles: [monitoring]
+    image: louislam/uptime-kuma:2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MONITOR_PORT:-3001}:3001"
+    volumes:
+      - monitoring-data:/app/data
   web:
     depends_on:
       api:
@@ -82,5 +90,6 @@ services:
 volumes:
   db-key:
   pg-data:
+  monitoring-data:
   caddy-data:
   caddy-config:
