@@ -1,0 +1,7 @@
+**
+!frontend/
+!frontend/src/**
+!frontend/data/**
+!frontend/build.cjs
+!frontend/package*.json
+!Caddyfile

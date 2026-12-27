@@ -1,0 +1,10 @@
+{$SITE_ADDRESS::80} {
+    root * /srv
+    encode zstd gzip
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+    }
+    respond /healthz "ok" 200
+    file_server
+}
