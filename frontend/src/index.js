@@ -3,7 +3,7 @@ import { makeTrain, modelOf } from './vehicles.js';
 import { setupWay } from './way.js';
 import { createCity } from './city.js';
 import { stationPanel, delayText } from './station.js';
-import { getTrips, maxAge, locate, reconcile } from './train.js';
+import { getTrips, maxAge, locate, reconcile } from '../../shared/train.js';
 const $ = (id) => document.getElementById(id);
 const svg = (path) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>';
 const icon = (d) => svg('<path d="' + d + '"/>');

@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { parseTrip, departures, locate, reconcile } = require('../src/train.js');
+const { parseTrip, departures, locate, reconcile } = require('../../shared/train.js');
 const stops = [
   { id: 'A', s: 0 },
   { id: 'B', s: 1000 },

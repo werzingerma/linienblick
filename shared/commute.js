@@ -283,3 +283,21 @@ export function warning(config, data, decision, previous) {
       text: 'Ankunft etwa ' + Math.round(delay / minute) + ' Min. später als geplant.' + advice,
     };
 }
+
+// Accept only a known route and bounded settings. Never take API paths or stop data from the client.
+export function restoreRoute(routes, values) {
+  if (!values || typeof values !== 'object') return;
+  const { from, to, path, walk, fast, last, transfer, goal, alarm } = values;
+  if (
+    ![from, to, walk, fast, last, transfer].every(Number.isInteger) ||
+    [walk, fast, last, transfer].some((n) => n < 0 || n > 60) ||
+    transfer > 30 ||
+    fast > walk ||
+    ![0, 1, 3, 5, 10, 15].includes(alarm) ||
+    typeof goal !== 'string' ||
+    (goal !== '' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(goal))
+  )
+    return;
+  const legs = paths(routes, from, to).find((candidate) => pathKey(candidate) === path);
+  if (legs) return { from, to, path, walk, fast, last, transfer, goal, alarm, legs };
+}

@@ -2,6 +2,7 @@ FROM node:24-alpine AS build
 WORKDIR /app/frontend
 COPY frontend/package*.json ./
 RUN npm ci --no-audit --no-fund --omit=dev
+COPY shared/ /app/shared/
 COPY frontend/ ./
 RUN npm run build
 

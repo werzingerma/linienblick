@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { minute, paths, pathKey, deadline, evaluate, warning, readLeg } = require('../src/commute.js');
+const { minute, paths, pathKey, deadline, evaluate, warning, readLeg } = require('../../shared/commute.js');
 const now = Date.parse('2026-12-27T07:00:00+01:00');
 const at = (n) => now + n * minute;
 assert.equal(deadline('08:30', now), at(90));

@@ -1,4 +1,4 @@
-import { hm, stamp, lineName, minute } from './commute.js';
+import { hm, stamp, lineName, minute } from '../../shared/commute.js';
 function el(tag, css, label) {
   const node = document.createElement(tag);
   node.className = css;

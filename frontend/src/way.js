@@ -1,5 +1,6 @@
 import {
   paths,
+  restoreRoute,
   pathKey,
   deadline,
   hm,
@@ -8,8 +9,8 @@ import {
   evaluate,
   warning,
   minute,
-} from './commute.js';
-import { maxAge } from './train.js';
+} from '../../shared/commute.js';
+import { maxAge } from '../../shared/train.js';
 import { renderWay } from './wayView.js';
 const $ = (id) => document.getElementById(id);
 const key = 'linienblick.way.v1';
@@ -39,18 +40,7 @@ export function setupWay(routes, current, choose, color) {
     editing = false,
     shown = '',
     lastTab = '';
-  function hydrate(values) {
-    const legs = paths(routes, values.from, values.to).find((l) => pathKey(l) === values.path);
-    if (
-      !legs ||
-      !['walk', 'fast', 'last', 'transfer', 'alarm'].every(
-        (k) => Number.isInteger(values[k]) && values[k] >= 0 && values[k] <= 60,
-      ) ||
-      values.fast > values.walk
-    )
-      return;
-    return { ...values, legs };
-  }
+  const hydrate = (values) => restoreRoute(routes, values);
   try {
     const saved = JSON.parse(localStorage.getItem(key)) || {};
     for (const id of ids) if (saved[id]) profiles[id] = hydrate(saved[id]);

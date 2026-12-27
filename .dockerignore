@@ -5,3 +5,7 @@
 !frontend/build.cjs
 !frontend/package*.json
 !Caddyfile
+!shared/**
+**/node_modules
+**/build
+**/.env*

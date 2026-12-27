@@ -1,6 +1,6 @@
 import { connectionPanel } from './connections.js';
 import facilities from '../data/stations.json';
-import { fetchBoard, departures, maxAge, locate } from './train.js';
+import { fetchBoard, departures, maxAge, locate } from '../../shared/train.js';
 
 const $ = (id) => document.getElementById(id);
 function node(type, cls, text) {

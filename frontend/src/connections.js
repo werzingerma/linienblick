@@ -1,4 +1,4 @@
-import { fetchBoard, maxAge, timing, tripKey } from './train.js';
+import { fetchBoard, maxAge, timing, tripKey } from '../../shared/train.js';
 const $ = (id) => document.getElementById(id);
 const minute = 60000;
 const names = { UBahn: 'U-Bahn', Tram: 'Tram', Bus: 'Bus', RBahn: 'Regionalzug', SBahn: 'S-Bahn' };
