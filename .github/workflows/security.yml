@@ -1,0 +1,44 @@
+name: Security
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 5 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: npm audit --package-lock-only --ignore-scripts --audit-level=high
+      - run: npm audit --prefix frontend --package-lock-only --ignore-scripts --audit-level=high
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and scan runtime images
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose build api web
+          scanner=aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+          mkdir -p "$RUNNER_TEMP/scan"
+          rc=0
+          for ref in linienblick-api linienblick-web $(docker compose --profile monitoring config --images | grep '@sha256:' | sort -u); do
+            echo "Scanning $ref"
+            if [[ "$ref" == *@* ]]; then docker pull "$ref"; fi
+            docker save -o "$RUNNER_TEMP/scan/image.tar" "$(docker image inspect --format '{{.Id}}' "$ref")"
+            docker run --rm -v "$RUNNER_TEMP/scan:/input:ro" -v trivy-cache:/root/.cache/trivy "$scanner" \
+              image --input /input/image.tar --scanners vuln --no-progress --severity HIGH,CRITICAL \
+              --ignore-unfixed --exit-code 1 || rc=1
+          done
+          exit "$rc"
