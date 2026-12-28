@@ -73,6 +73,8 @@ const result = esbuild.buildSync({
   target: 'es2022',
 });
 const script = result.outputFiles[0].text.replaceAll('</script', '<\\/script');
+const externalScript = process.env.EXTERNAL_SCRIPT === '1';
+if (externalScript) fs.writeFileSync('../app.js', script);
 fs.writeFileSync(
   '../Linienblick-Netz.html',
   fs
@@ -89,6 +91,8 @@ fs.writeFileSync(
     )
     .replace('WAY_UI', () => fs.readFileSync('src/way.html', 'utf8'))
     .replace('CITY_DATA', gzipSync(JSON.stringify(city)).toString('base64'))
-    .replace('MAIN_CODE', () => script)
+    .replace('<script>MAIN_CODE</script>', () =>
+      externalScript ? '<script src="/app.js"></script>' : '<script>' + script + '</script>',
+    )
     .replace('</html>', '</html>\n<!--\n' + fs.readFileSync('node_modules/three/LICENSE', 'utf8') + '\n-->'),
 );

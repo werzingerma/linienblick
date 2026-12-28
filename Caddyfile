@@ -1,7 +1,13 @@
 {$SITE_ADDRESS::80} {
     root * /srv
     encode zstd gzip
+    @tls protocol https
+    header @tls Strict-Transport-Security "max-age=31536000"
     header {
+        -Server
+        Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        X-Frame-Options DENY
         X-Content-Type-Options nosniff
         Referrer-Policy no-referrer
     }

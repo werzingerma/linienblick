@@ -4,9 +4,10 @@ COPY frontend/package*.json ./
 RUN npm ci --no-audit --no-fund --omit=dev
 COPY shared/ /app/shared/
 COPY frontend/ ./
-RUN HOSTED=1 npm run build
+RUN HOSTED=1 EXTERNAL_SCRIPT=1 npm run build
 
 FROM caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 COPY frontend/public/ /srv/
 COPY Caddyfile /etc/caddy/Caddyfile
+COPY --from=build /app/app.js /srv/app.js
 COPY --from=build /app/Linienblick-Netz.html /srv/index.html

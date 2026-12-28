@@ -28,7 +28,12 @@ jobs:
           docker compose up --build -d --wait --wait-timeout 120
           curl -fsS http://localhost:8080/healthz
           curl -fsS http://localhost:8080/api/health
-          curl -fsS http://localhost:8080/ -o /tmp/map.html
+          curl -fsS http://localhost:8080/ -D /tmp/headers -o /tmp/map.html
+          grep -qi "script-src 'self';" /tmp/headers
+          grep -qi "frame-ancestors 'none'" /tmp/headers
+          grep -q 'src="/app.js"' /tmp/map.html
+          curl -fsS http://localhost:8080/app.js -o /tmp/app.js
+          node --check /tmp/app.js
           grep -q '<title>Linienblick' /tmp/map.html
           curl -fsS http://localhost:8080/sw.js -o /tmp/sw.js
           node --check /tmp/sw.js
