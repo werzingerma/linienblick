@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS devices (
     revision bigint NOT NULL DEFAULT 1,
     updated_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE devices ADD COLUMN IF NOT EXISTS last_seen_at timestamptz NOT NULL DEFAULT now();
 CREATE UNIQUE INDEX IF NOT EXISTS unique_endpoint ON devices ((subscription->>'endpoint'));
 
 CREATE TABLE IF NOT EXISTS alert_state (
@@ -28,4 +29,6 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON devices TO linienblick_api;
 GRANT SELECT(owner_hash), DELETE ON alert_state TO linienblick_api;
 GRANT SELECT ON vapid_keys TO linienblick_worker;
 GRANT SELECT, DELETE ON devices TO linienblick_worker;
+GRANT UPDATE(profiles,revision) ON devices TO linienblick_worker;
+GRANT DELETE ON alert_state TO linienblick_worker;
 GRANT SELECT, INSERT, UPDATE ON alert_state TO linienblick_worker;

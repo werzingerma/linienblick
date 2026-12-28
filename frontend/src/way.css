@@ -364,3 +364,16 @@
     right: calc(var(--g) + 60px);
   }
 }
+#wayPrivacy {
+  margin: 14px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#wayPrivacy summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#wayPrivacy #eraseWays {
+  color: #b31b36;
+  white-space: normal;
+}

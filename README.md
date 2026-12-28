@@ -137,7 +137,9 @@ Der Browser speichert die unter **Mein Weg** angelegten Strecken lokal. Für Fah
 
 Bei aktivem **Hintergrund-Push** speichert der Server zusätzlich die jeweilige Strecke mit Gehzeiten, Zielzeit und Alarmeinstellungen. Hin- und Rückweg lassen sich dafür getrennt aktivieren.
 
-Vor dem Löschen der Browserdaten die Benachrichtigungen unter **Mein Weg** ausschalten. Solange dort „Abgleich ausstehend“ steht, kann der Server noch Nachrichten verschicken.
+Unter **Mein Weg → Datenschutz und Löschen** lassen sich beide Strecken und die zugehörigen Alarme dieses Browsers gemeinsam löschen. Der Server bestätigt die Abmeldung vor der lokalen Löschung. Bei einem Fehler bleiben die Daten für einen erneuten Versuch erhalten. Die Funktion erreicht keine anderen Browser oder vorhandenen Backups.
+
+Der Worker entfernt einmalige Alarme nach Ablauf der 90 Minuten und inaktive Geräte samt Alarmstatus 90 Tage nach dem letzten erfolgreichen Abgleich. Ein erneuter Aufruf mit lokal aktivierten Alarmen kann das Gerät wieder anmelden. Der Zeitraum beginnt bei der ersten Migration für vorhandene Geräte neu.
 
 <details>
 <summary><strong>Gerätedaten für Web Push</strong></summary>

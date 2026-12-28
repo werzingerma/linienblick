@@ -68,7 +68,8 @@ export async function attachSubscriptions(app: FastifyInstance) {
      WHERE devices.profiles IS DISTINCT FROM excluded.profiles OR devices.subscription IS DISTINCT FROM excluded.subscription`,
           [id, sub, routes],
         );
-        if (changed.rowCount) await client.query('DELETE FROM alert_state WHERE owner_hash=$1', [id]);
+        await client.query('UPDATE devices SET last_seen_at=now() WHERE owner_hash=$1', [id]);
+      if (changed.rowCount) await client.query('DELETE FROM alert_state WHERE owner_hash=$1', [id]);
         await client.query('COMMIT');
       } catch (error) {
         await client.query('ROLLBACK');

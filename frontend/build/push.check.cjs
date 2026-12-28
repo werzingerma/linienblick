@@ -26,6 +26,7 @@ const webpush = require('../../node_modules/web-push');
             toJSON: () => ({ endpoint: 'test' }),
             unsubscribe: async () => {
               sub = null;
+              return true;
             },
           };
           return sub;
@@ -88,6 +89,17 @@ const webpush = require('../../node_modules/web-push');
     await page.waitForFunction(() => !JSON.parse(localStorage.getItem('linienblick.push.v1')).pending);
     assert.equal(calls.at(-1)[0], 'DELETE');
     assert.equal(calls.at(-1)[1], calls[0][1]);
+    await page.click('#wayEdit');
+    await page.selectOption('#wayAlarm', '3');
+    await page.click('#waySave');
+    await page.click('#notifyWay');
+    await page.waitForFunction(() => document.querySelector('#notifyWay').textContent.includes('ausschalten'));
+    await page.click('#wayPrivacy summary');
+    page.once('dialog', (dialog) => dialog.accept());
+    await Promise.all([page.waitForEvent('load'), page.click('#eraseWays')]);
+    assert.equal(calls.at(-1)[0], 'DELETE');
+    assert.equal(await page.evaluate(() => localStorage.getItem('linienblick.push.v1')), null);
+    assert.equal(await page.evaluate(() => localStorage.getItem('linienblick.way.v1')), null);
     assert.deepEqual(errors, []);
     console.log('Opt-in, Abo, Abmeldung und API-Routing im Browser OK');
   } finally {

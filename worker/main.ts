@@ -1,3 +1,4 @@
+import { cleanup } from './cleanup.ts';
 import { check, type Device } from './device.ts';
 import { writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -18,9 +19,7 @@ async function cycle() {
   const lock = await pool.connect();
   try {
     if (!(await lock.query('SELECT pg_try_advisory_lock(582131) AS acquired')).rows[0].acquired) return;
-    await lock.query(`DELETE FROM devices WHERE NOT EXISTS (
-   SELECT FROM jsonb_each(profiles) AS item WHERE item.value->>'goal'<>'' OR
-    (item.value->>'until')::bigint > extract(epoch from now())*1000)`);
+    await cleanup(lock);
     const { rows } = await lock.query<Device>(
       'SELECT owner_hash,revision,subscription,profiles FROM devices',
     );

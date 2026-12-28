@@ -51,6 +51,29 @@ export function setupWay(routes, current, choose, color) {
     $('storageWarning').hidden = false;
   }
   const push = HOSTED ? pushSettings(profiles, open) : null;
+  addEventListener('storage', (event) => {
+    if (event.key === key && event.newValue === null) location.reload();
+  });
+  $('eraseWays').onclick = async () => {
+    if (!confirm('Hinweg, Rückweg und alle zugehörigen Alarme auf diesem Gerät und dem Server löschen?')) return;
+    const message = $('eraseStatus');
+    dialog.inert = true;
+    message.textContent = 'Daten werden gelöscht …';
+    try {
+      await push?.erase();
+      localStorage.removeItem(key);
+      for (const id of ids) {
+        reset(id);
+        delete profiles[id];
+      }
+      notify = false;
+      location.reload();
+    } catch {
+      message.textContent = 'Löschung unvollständig. Bitte online erneut versuchen. Browserdaten vorerst behalten.';
+    } finally {
+      dialog.inert = false;
+    }
+  };
   function save() {
     try {
       localStorage.setItem(

@@ -2,6 +2,7 @@
 import { randomUUID, randomBytes, createECDH } from 'node:crypto';
 import assert from 'node:assert/strict';
 import webpush from 'web-push';
+import { cleanup } from './worker/cleanup.ts';
 import { check } from './worker/device.ts';
 import { pool, keys } from './backend/db.ts';
 
@@ -81,6 +82,27 @@ try {
   await run();
   assert.equal(messages.length, 2);
   assert.match(messages[1].text, /fällt aus/);
+  const db = await pool.connect();
+  try {
+    await db.query('BEGIN');
+    await db.query('RESET ROLE');
+    await db.query('UPDATE devices SET profiles=$2 WHERE owner_hash=$1', [
+      id, { there: { goal: '', until: 1 }, back: { goal: '08:00' } },
+    ]);
+    await db.query('SET LOCAL ROLE linienblick_worker');
+    await cleanup(db);
+    const remaining = await db.query('SELECT profiles FROM devices WHERE owner_hash=$1', [id]);
+    assert.deepEqual(remaining.rows[0].profiles, { back: { goal: '08:00' } });
+    assert.equal((await db.query('SELECT 1 FROM alert_state WHERE owner_hash=$1', [id])).rowCount, 0);
+    await db.query('RESET ROLE');
+    await db.query("UPDATE devices SET last_seen_at=now()-interval '91 days' WHERE owner_hash=$1", [id]);
+    await db.query('SET LOCAL ROLE linienblick_worker');
+    await cleanup(db);
+    assert.equal((await db.query('SELECT 1 FROM devices WHERE owner_hash=$1', [id])).rowCount, 0);
+  } finally {
+    await db.query('ROLLBACK');
+    db.release();
+  }
   console.log('Worker: PostgreSQL, VAG-Zeitvergleich, Push-Verschlüsselung, Deduplizierung und Ausfall OK');
 } finally {
   await pool.query('DELETE FROM devices WHERE owner_hash=$1', [id]);

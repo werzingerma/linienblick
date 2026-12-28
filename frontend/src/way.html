@@ -70,6 +70,18 @@
       <button class="link" id="notifyWay" hidden>Systemmeldungen erlauben</button>
       <small id="notifyInfo" class="desc"></small>
     </section>
+    <details id="wayPrivacy">
+      <summary>Datenschutz und Löschen</summary>
+      <p>Die Strecken sind in diesem Browser gespeichert. Für Fahrzeiten werden Haltestellen,
+        Zeiträume und Fahrtnummern abgefragt.</p>
+      <p id="pushPrivacy" hidden>Bei Hintergrund-Push speichert der Server die aktivierten Strecken,
+        Gehzeiten, Alarme, den letzten Alarmstatus, das Push-Abo und einen Hash des Geräteschlüssels.
+        Der Push-Dienst des Browsers stellt verschlüsselte Nachrichten zu. Meldungen können auf dem
+        Sperrbildschirm erscheinen. Einmalige Alarme laufen nach 90 Minuten ab, tägliche nach
+        90 Tagen ohne Abgleich. Ein erneuter Aufruf kann gespeicherte Alarme wieder anmelden.</p>
+      <button type="button" class="link" id="eraseWays">Alle Strecken und Alarme löschen</button>
+      <p role="status" id="eraseStatus"></p>
+    </details>
     <small id="storageWarning" class="desc" hidden
       >Speichern auf diesem Gerät ist gesperrt. Deine Auswahl gilt nur, solange diese Seite geöffnet
       ist.</small

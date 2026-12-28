@@ -11,6 +11,7 @@ export function pushSettings(profiles, open) {
     again = false,
     error = '',
     pending = false;
+  document.getElementById('pushPrivacy').hidden = false;
   const supported =
     window.isSecureContext &&
     'serviceWorker' in navigator &&
@@ -58,7 +59,7 @@ export function pushSettings(profiles, open) {
                 (cfg.goal
                   ? 'Täglich in den 90 Minuten vor der Zielzeit.'
                   : 'Einmalig für die nächsten 90 Minuten.') +
-                ' Dafür werden nur diese Strecke, Zeiten, Alarmgrenze und das Geräteabo auf dem Server gespeichert. Änderungen der Strecke schalten Push aus.');
+                ' Der Server speichert Strecke, Zeiten, Alarmstatus und Push-Abo. Löschung nach 90 Tagen ohne Abgleich. Details unter „Datenschutz und Löschen“.');
   }
   async function request(method, body) {
     const res = await fetch('/api/push/device', {
@@ -176,5 +177,22 @@ export function pushSettings(profiles, open) {
   setInterval(() => {
     if (pending || Object.values(active).some((x) => x !== true && x <= Date.now())) sync();
   }, 60000);
-  return { remove, status };
+  async function erase() {
+    if (busy) throw Error('sync');
+    busy = true;
+    try {
+      if (token) await request('DELETE');
+      const registration = await ready;
+      const sub = await registration?.pushManager.getSubscription();
+      if (sub && !(await sub.unsubscribe())) throw Error('unsubscribe');
+      active = {};
+      pending = false;
+      token = undefined;
+      localStorage.removeItem(storage);
+    } finally {
+      busy = false;
+      again = false;
+    }
+  }
+  return { remove, status, erase };
 }
