@@ -19,3 +19,13 @@ CREATE TABLE IF NOT EXISTS alert_state (
     sent text,
     PRIMARY KEY (owner_hash, direction)
 );
+
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+REVOKE ALL ON devices, alert_state, vapid_keys FROM PUBLIC, linienblick_api, linienblick_worker;
+GRANT USAGE ON SCHEMA public TO linienblick_api, linienblick_worker;
+GRANT SELECT(public_key) ON vapid_keys TO linienblick_api;
+GRANT SELECT, INSERT, UPDATE, DELETE ON devices TO linienblick_api;
+GRANT SELECT(owner_hash), DELETE ON alert_state TO linienblick_api;
+GRANT SELECT ON vapid_keys TO linienblick_worker;
+GRANT SELECT, DELETE ON devices TO linienblick_worker;
+GRANT SELECT, INSERT, UPDATE ON alert_state TO linienblick_worker;

@@ -64,6 +64,7 @@ try {
     'INSERT INTO devices(owner_hash,profiles,subscription) VALUES ($1,$2,$3) RETURNING *',
     [id, profile, subscription],
   );
+  await pool.query('SET ROLE linienblick_worker');
   const messages = [];
   const run = () =>
     check(device, 'there', new AbortController().signal, async (sub, payload, opts) => {

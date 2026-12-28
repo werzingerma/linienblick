@@ -61,7 +61,7 @@ docker compose ps
 
 Die Karte läuft unter **[localhost:8080](http://localhost:8080)** und benötigt einen Browser mit WebGL 2.
 
-Node.js und PostgreSQL laufen in den Containern. Der lokale Start funktioniert ohne `.env`. Beim ersten Start erzeugt Linienblick das Datenbankpasswort und die Schlüssel für Web Push. Der Hilfscontainer `init-key` beendet sich nach der Einrichtung.
+Node.js und PostgreSQL laufen in den Containern. Der lokale Start funktioniert ohne `.env`. Beim ersten Start erzeugt Linienblick das Datenbankpasswort und die Schlüssel für Web Push. Die Hilfscontainer `init-key` und `migrate` beenden sich nach der Einrichtung. Die bestehende Admin-Rolle `linienblick` richtet die Datenbank ein. API und Worker verwenden getrennte Rollen und Passwort-Volumes. Nur der Worker benötigt im laufenden Betrieb den privaten Push-Schlüssel. Bestehende Installationen behalten Daten und VAPID-Schlüssel.
 
 Für aktuelle Fahrzeiten braucht der Server Zugang zur VAG, für Benachrichtigungen zum Push-Dienst des Browsers.
 

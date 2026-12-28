@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { profiles } from './network.ts';
-import { pool, keys } from './db.ts';
+import { pool } from './db.ts';
 import type { PushSubscription } from 'web-push';
 
 export function subscription(value: unknown) {
@@ -41,7 +41,7 @@ export function subscription(value: unknown) {
   return { endpoint: url.href, keys: { auth, p256dh } };
 }
 export async function attachSubscriptions(app: FastifyInstance) {
-  const { publicKey } = await keys();
+  const { rows: [{ public_key: publicKey }] } = await pool.query('SELECT public_key FROM vapid_keys');
   app.get('/api/push/key', async () => ({ publicKey }));
   app.route<{ Body: { subscription?: unknown; profiles?: unknown } }>({
     method: ['PUT', 'DELETE'],

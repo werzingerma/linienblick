@@ -35,7 +35,9 @@ jobs:
           curl -fsS http://localhost:8080/manifest.webmanifest -o /tmp/manifest.json
           curl -fsS http://localhost:8080/icon-192.png -o /tmp/icon.png
           node tests/device.mjs
-          docker compose exec -T worker node --input-type=module < tests/worker.mjs
+          docker compose exec -T api node --input-type=module < tests/permissions.mjs
+          docker compose exec -T worker node --input-type=module < tests/permissions.mjs
+          docker compose run --rm --no-deps -T migrate node --input-type=module < tests/worker.mjs
       - if: failure()
         run: docker compose logs --tail=80
       - if: always()

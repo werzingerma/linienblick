@@ -2,10 +2,10 @@ import Fastify from 'fastify';
 import rateLimit from '@fastify/rate-limit';
 import { attachFeed } from './vag.ts';
 
-import { pool, initialize } from './db.ts';
+import { pool } from './db.ts';
 import { attachSubscriptions } from './subscriptions.ts';
 
-await initialize();
+
 const app = Fastify({ bodyLimit: 8192, trustProxy: (_address: string, hop: number) => hop === 0 });
 await app.register(rateLimit, { max: 420, timeWindow: '1 minute' });
 attachFeed(app);
