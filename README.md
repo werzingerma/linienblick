@@ -172,6 +172,14 @@ Der Webserver antwortet unter [`/healthz`](http://localhost:8080/healthz), die A
 
 </details>
 
+### Betriebsgrenzen und Warnungen
+
+Jeder Dienst hat maximal einen CPU-Kern, 512 MiB RAM, 192 Prozesse und drei lokale Logdateien à 10 MB. Die API lässt standardmäßig 100 Push-Geräte zu. Die Grenze gilt nur für neue Anmeldungen. Pro API-Instanz sind höchstens 300 neue VAG-Abfragen innerhalb von 60 Sekunden und 16 parallele Abrufe vorgesehen. Cache-Treffer zählen nicht mit. Das sind eigene Grenzwerte, keine Zusage der VAG. In `.env` lassen sich `MAX_DEVICES` und `VAG_REQUESTS_PER_MINUTE` anpassen.
+
+API und Worker melden hohe Prozesslast (90 % CPU oder 85 % RAM) alle 30 Sekunden bei einem Zustandswechsel im Log. Die API meldet auch 80 % Gerätebelegung und ausgeschöpfte Abruflimits. Der interne Endpunkt `http://api:3000/internal/capacity` liefert bei diesen beiden Warnungen HTTP 503. Docker-Statistiken für alle Container zeigt `docker compose stats`.
+
+Für externe Warnungen die HTTPS-Adresse eines Webhooks in `secrets/alerts` ablegen und `docker compose -f compose.yaml -f compose.alerts.yaml up -d --build --wait` verwenden. Die Datei muss für den Node-Benutzer im Container lesbar sein. Der Empfänger erhält JSON mit einem Feld `text`, ohne Gerätedaten oder Strecken. Pro Dienst erfolgt höchstens ein Versandversuch in fünf Minuten. Ohne aktivierte Zusatzkonfiguration bleiben Warnungen lokal.
+
 ## Entwicklung und Tests
 
 Voraussetzung für die lokale Entwicklung ist **Node.js 24**. Der [Compose-Test auf GitHub](.github/workflows/compose.yml) läuft bei jedem Push und Pull Request.

@@ -1,6 +1,16 @@
 name: linienblick
+x-limits: &limits
+  mem_limit: 512m
+  cpus: 1.0
+  pids_limit: 192
+  logging:
+    driver: local
+    options:
+      max-size: "10m"
+      max-file: "3"
 services:
   init-key:
+    <<: *limits
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -13,6 +23,7 @@ services:
       - worker-key:/run/worker-key
     restart: "no"
   db:
+    <<: *limits
     build: ./database
     depends_on:
       init-key:
@@ -31,6 +42,7 @@ services:
       timeout: 4s
       retries: 12
   migrate:
+    <<: *limits
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -46,11 +58,14 @@ services:
       db:
         condition: service_healthy
   api:
+    <<: *limits
     depends_on:
       migrate:
         condition: service_completed_successfully
     environment:
       PGUSER: linienblick_api
+      MAX_DEVICES: ${MAX_DEVICES:-100}
+      VAG_REQUESTS_PER_MINUTE: ${VAG_REQUESTS_PER_MINUTE:-300}
     volumes:
       - api-key:/run/db-key:ro
     build:
@@ -63,6 +78,7 @@ services:
       timeout: 4s
       retries: 6
   worker:
+    <<: *limits
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -82,6 +98,7 @@ services:
       timeout: 4s
       retries: 5
   monitoring:
+    <<: *limits
     profiles: [monitoring]
     image: louislam/uptime-kuma:2@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e
     restart: unless-stopped
@@ -90,6 +107,7 @@ services:
     volumes:
       - monitoring-data:/app/data
   web:
+    <<: *limits
     depends_on:
       api:
         condition: service_healthy

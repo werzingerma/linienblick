@@ -1,3 +1,4 @@
+import { monitor } from '../backend/monitor.ts';
 import { cleanup } from './cleanup.ts';
 import { check, type Device } from './device.ts';
 import { writeFileSync } from 'node:fs';
@@ -13,6 +14,7 @@ webpush.setVapidDetails(
   vapid.privateKey,
 );
 setFeedBase(process.env.VAG_BASE || 'http://api:3000/api/vag/');
+monitor('Worker');
 const stop = new AbortController();
 for (const event of ['SIGINT', 'SIGTERM']) process.once(event, () => stop.abort());
 async function cycle() {

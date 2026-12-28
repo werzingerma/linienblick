@@ -1,3 +1,4 @@
+import { FeedBudget } from './limits.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { upstream, createFeed } from './vag.ts';
@@ -22,4 +23,24 @@ test('Parallele Abfragen teilen eine frische Antwort, Fehler werden verworfen', 
   await Promise.all([feed('x'), feed('x')]);
   await feed('x');
   assert.equal(count, 2);
+});
+
+test('Gesamtlimit zählt nur Abrufe außerhalb des Caches und gibt Plätze wieder frei', async () => {
+  const budget = new FeedBudget(2, 1);
+  const feed = createFeed(
+    async () => Response.json({ Metadata: { Timestamp: new Date().toISOString() } }),
+    budget,
+  );
+  const first = feed('a');
+  await assert.rejects(feed('b'));
+  await first;
+  await feed('a');
+  await feed('b');
+  await assert.rejects(feed('c'));
+  assert.ok(budget.overloaded());
+  const clock = new FeedBudget(1);
+  assert.ok(clock.take(0));
+  clock.release();
+  assert.equal(clock.take(59999), false);
+  assert.ok(clock.take(60000));
 });

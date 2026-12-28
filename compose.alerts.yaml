@@ -1,0 +1,13 @@
+# Optional operator alerts. Store the HTTPS URL in a private file outside Git.
+services:
+  api:
+    environment:
+      ALERT_WEBHOOK_FILE: /run/secrets/alerts
+    secrets: [alerts]
+  worker:
+    environment:
+      ALERT_WEBHOOK_FILE: /run/secrets/alerts
+    secrets: [alerts]
+secrets:
+  alerts:
+    file: ./secrets/alerts

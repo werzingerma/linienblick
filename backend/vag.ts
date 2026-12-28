@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { FeedBudget } from './limits.ts';
 import { timestamp } from '../shared/train.js';
 
 export function upstream(path: string, params: Record<string, string>) {
@@ -26,12 +27,14 @@ export function upstream(path: string, params: Record<string, string>) {
 }
 
 // Coalesce concurrent requests as well as caching completed results.
-export function createFeed(request = fetch) {
+export function createFeed(request = fetch, budget = new FeedBudget()) {
   const entries = new Map<string, { expires: number; value: Promise<unknown> }>();
   return (url: string) => {
     const old = entries.get(url);
     if (old && old.expires > Date.now()) return old.value;
-    const value = request(url, { signal: AbortSignal.timeout(7200), redirect: 'error' })
+    if (!budget.take()) return Promise.reject(new BudgetExceeded());
+    const value = Promise.resolve()
+      .then(() => request(url, { signal: AbortSignal.timeout(7200), redirect: 'error' }))
       .then(async (response) => {
         if (!response.ok) throw Error('VAG unavailable');
         const data = await response.json();
@@ -39,17 +42,19 @@ export function createFeed(request = fetch) {
         return data;
       })
       .catch((err) => {
-        entries.delete(url);
+        if (entries.get(url)?.value === value) entries.delete(url);
         throw err;
-      });
+      })
+      .finally(() => budget.release());
     entries.delete(url);
     if (entries.size >= 600) entries.delete(entries.keys().next().value!);
     entries.set(url, { value, expires: Date.now() + 20000 });
     return value;
   };
 }
-export function attachFeed(app: FastifyInstance) {
-  const load = createFeed();
+class BudgetExceeded extends Error {}
+export function attachFeed(app: FastifyInstance, budget: FeedBudget) {
+  const load = createFeed(fetch, budget);
   app.get<{ Params: { '*': string }; Querystring: Record<string, string> }>(
     '/api/vag/*',
     async (req, reply) => {
@@ -57,7 +62,9 @@ export function attachFeed(app: FastifyInstance) {
       if (!target) return reply.code(400).send({ error: 'Ungültige Abfrage' });
       try {
         return await load(target);
-      } catch {
+      } catch (error) {
+        if (error instanceof BudgetExceeded)
+          return reply.header('Retry-After', '60').code(503).send({ error: 'Abfragelimit erreicht' });
         return reply.code(502).send({ error: 'Keine aktuellen VAG-Daten' });
       }
     },

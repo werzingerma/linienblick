@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
+import { deviceLimit } from './limits.ts';
 import { profiles } from './network.ts';
 import { pool } from './db.ts';
 import type { PushSubscription } from 'web-push';
@@ -41,7 +42,9 @@ export function subscription(value: unknown) {
   return { endpoint: url.href, keys: { auth, p256dh } };
 }
 export async function attachSubscriptions(app: FastifyInstance) {
-  const { rows: [{ public_key: publicKey }] } = await pool.query('SELECT public_key FROM vapid_keys');
+  const {
+    rows: [{ public_key: publicKey }],
+  } = await pool.query('SELECT public_key FROM vapid_keys');
   app.get('/api/push/key', async () => ({ publicKey }));
   app.route<{ Body: { subscription?: unknown; profiles?: unknown } }>({
     method: ['PUT', 'DELETE'],
@@ -61,6 +64,16 @@ export async function attachSubscriptions(app: FastifyInstance) {
       const client = await pool.connect();
       try {
         await client.query('BEGIN');
+        // Serialize admission, including across simultaneous requests at the cap.
+        await client.query('SELECT pg_advisory_xact_lock(582133)');
+        const { rows } = await client.query(
+          'SELECT count(*) >= $1 AND NOT EXISTS (SELECT 1 FROM devices WHERE owner_hash=$2) AS full FROM devices',
+          [deviceLimit, id],
+        );
+        if (rows[0].full) {
+          await client.query('ROLLBACK');
+          return reply.code(503).send({ error: 'Gerätelimit erreicht' });
+        }
         const changed = await client.query(
           `INSERT INTO devices(owner_hash,subscription,profiles) VALUES($1,$2,$3)
      ON CONFLICT(owner_hash) DO UPDATE SET subscription=excluded.subscription,profiles=excluded.profiles,
@@ -69,7 +82,7 @@ export async function attachSubscriptions(app: FastifyInstance) {
           [id, sub, routes],
         );
         await client.query('UPDATE devices SET last_seen_at=now() WHERE owner_hash=$1', [id]);
-      if (changed.rowCount) await client.query('DELETE FROM alert_state WHERE owner_hash=$1', [id]);
+        if (changed.rowCount) await client.query('DELETE FROM alert_state WHERE owner_hash=$1', [id]);
         await client.query('COMMIT');
       } catch (error) {
         await client.query('ROLLBACK');
