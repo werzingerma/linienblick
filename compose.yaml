@@ -24,6 +24,7 @@ services:
     restart: "no"
   db:
     <<: *limits
+    networks: [storage]
     build: ./database
     depends_on:
       init-key:
@@ -43,6 +44,7 @@ services:
       retries: 12
   backup:
     <<: *limits
+    networks: [storage]
     profiles: [backup]
     build:
       context: ./database
@@ -57,6 +59,7 @@ services:
         condition: service_healthy
   migrate:
     <<: *limits
+    networks: [storage]
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -73,6 +76,7 @@ services:
         condition: service_healthy
   api:
     <<: *limits
+    networks: [default, storage]
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -93,6 +97,7 @@ services:
       retries: 6
   worker:
     <<: *limits
+    networks: [default, storage]
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -114,7 +119,7 @@ services:
   monitoring:
     <<: *limits
     profiles: [monitoring]
-    image: louislam/uptime-kuma:2@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e
+    image: louislam/uptime-kuma:2-slim@sha256:4028be66c425621731407e992343d486f7b74e4e28956de032ce85552285beaa
     restart: unless-stopped
     ports:
       - "127.0.0.1:${MONITOR_PORT:-3001}:3001"
@@ -142,6 +147,9 @@ services:
       interval: 10s
       timeout: 4s
       retries: 5
+networks:
+  storage:
+    internal: true
 volumes:
   db-key:
   api-key:

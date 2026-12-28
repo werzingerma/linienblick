@@ -48,5 +48,15 @@ assert.equal(await send('PUT', owner, { ...payload, profiles: {} }), 400);
 assert.equal(await send('PUT', owner, payload), 204);
 assert.equal(await send('PUT', owner, payload), 204);
 assert.equal(await send('PUT', token(), payload), 409);
+if (process.env.MAX_DEVICES === '2') {
+  const other = token();
+  const extra = structuredClone(payload);
+  extra.subscription.endpoint += '-second';
+  assert.equal(await send('PUT', other, extra), 204);
+  extra.subscription.endpoint += '-third';
+  assert.equal(await send('PUT', token(), extra), 503);
+  assert.equal(await send('PUT', owner, payload), 204);
+  assert.equal(await send('DELETE', other), 204);
+}
 assert.equal(await send('DELETE', owner), 204);
 console.log('Push-Abo erstellen, aktualisieren, gegen Überschreiben schützen und löschen OK');

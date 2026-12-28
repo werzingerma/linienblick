@@ -168,7 +168,7 @@ Zum Beenden reicht `docker compose down`. **`docker compose down -v` löscht auc
 
 Der Webserver antwortet unter [`/healthz`](http://localhost:8080/healthz), die API unter [`/api/health`](http://localhost:8080/api/health). Den Zustand des Workers zeigt `docker compose ps`.
 
-Das Standardprofil benötigt Uptime Kuma nicht. Für das optionale Image meldet der separate [Sicherheitsscan](.github/workflows/security.yml) derzeit auch kritische Befunde. Bis zur Klärung empfiehlt sich der Betrieb ohne dieses Profil. Für Auslastungswarnungen genügt der integrierte Monitor.
+Das Standardprofil benötigt Uptime Kuma nicht. Das optionale Profil nutzt das Slim-Image für HTTP-Prüfungen ohne mitgelieferten Chromium-Browser. Es hat keinen direkten Zugang zum internen Datenbanknetz. Für das optionale Image meldet der separate [Sicherheitsscan](.github/workflows/security.yml) derzeit auch kritische Befunde. Bis zur Klärung empfiehlt sich der Betrieb ohne dieses Profil. Für Auslastungswarnungen genügt der integrierte Monitor.
 
 1. Uptime Kuma mit `docker compose --profile monitoring up -d` starten.
 2. Unter [localhost:3001](http://localhost:3001) das erste Administratorkonto einrichten.
