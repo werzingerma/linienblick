@@ -41,6 +41,20 @@ services:
       interval: 4s
       timeout: 4s
       retries: 12
+  backup:
+    <<: *limits
+    profiles: [backup]
+    build:
+      context: ./database
+      target: backup
+    environment:
+      AGE_RECIPIENT: ${AGE_RECIPIENT:-}
+    volumes:
+      - db-key:/run/db-key:ro
+      - ${BACKUP_DIR:-./backups}:/backups
+    depends_on:
+      db:
+        condition: service_healthy
   migrate:
     <<: *limits
     build:

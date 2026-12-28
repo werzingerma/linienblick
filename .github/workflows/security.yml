@@ -34,8 +34,8 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "${{ matrix.profile }}" == app ]]; then
-            docker compose build api web db init-key
-            refs=(linienblick-api linienblick-web linienblick-db linienblick-init-key)
+            docker compose --profile backup build api web db init-key backup
+            refs=(linienblick-api linienblick-web linienblick-db linienblick-init-key linienblick-backup)
           else
             refs=("$(docker compose --profile monitoring config --images monitoring)")
           fi

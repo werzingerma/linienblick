@@ -153,7 +153,11 @@ Je nach Geräteeinstellung können die Meldungen auch auf dem Sperrbildschirm er
 <details>
 <summary><strong>Datensicherung und Schlüssel</strong></summary>
 
-Die Volumes `pg-data` und `db-key` gehören zusammen. Die Sicherung enthält den privaten Schlüssel für Web Push (VAPID) und muss vor fremdem Zugriff geschützt sein. Bei Schlüsselverlust ist auf jedem Gerät eine neue Anmeldung für Benachrichtigungen erforderlich.
+Bei laufender Datenbank erzeugt `docker compose run --rm --build --no-deps backup` eine verschlüsselte Sicherung im Ordner `backups/`. Der Hilfscontainer fragt im Terminal nach einer Passphrase. Alternativ lässt sich in `.env` ein öffentlicher [age](https://github.com/FiloSottile/age)-Empfänger als `AGE_RECIPIENT` hinterlegen. Dann entfällt die Abfrage. Der private Schlüssel gehört getrennt von den Backups an einen sicheren Ort.
+
+Der Datenbankexport läuft direkt von `pg_dump` in die Verschlüsselung. Er enthält auch den privaten VAPID-Schlüssel und aktive Abos. Der Zielordner lässt sich mit `BACKUP_DIR` festlegen. Sicherungen außerhalb des Rechners geschützt aufbewahren und nach Ablauf der eigenen Aufbewahrungsfrist löschen. Nach einer Wiederherstellung können bereits abgemeldete Geräte im alten Datenbestand enthalten sein. Vor dem Start des Workers die Abos prüfen.
+
+Für einen Wiederherstellungstest die Datei mit `age --decrypt` entschlüsseln und den Inhalt mit `pg_restore` in eine separate, leere PostgreSQL-Datenbank einspielen. Anschließend richtet `migrate` die Rollen und Rechte ein. Der Export enthält keine Rollenpasswörter. Bei einer Sicherung der Volumes statt eines Exports gehören `pg-data` und `db-key` zusammen.
 
 Zum Beenden reicht `docker compose down`. **`docker compose down -v` löscht auch die Projektdaten.**
 
