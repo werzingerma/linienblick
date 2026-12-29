@@ -159,6 +159,10 @@ Der Datenbankexport läuft direkt von `pg_dump` in die Verschlüsselung. Er enth
 
 Für einen Wiederherstellungstest die Datei mit `age --decrypt` entschlüsseln und den Inhalt mit `pg_restore` in eine separate, leere PostgreSQL-Datenbank einspielen. Anschließend richtet `migrate` die Rollen und Rechte ein. Der Export enthält keine Rollenpasswörter. Bei einer Sicherung der Volumes statt eines Exports gehören `pg-data` und `db-key` zusammen.
 
+**PostgreSQL aktualisieren.** Linienblick nutzt PostgreSQL 17 mit `pg-data` unter `/var/lib/postgresql/data`. Dependabot prüft weiter Updates innerhalb dieser Hauptversion. Ab PostgreSQL 18 verwendet das [offizielle Image](https://github.com/docker-library/docs/blob/master/postgres/README.md#pgdata) einen gemeinsamen Mount unter `/var/lib/postgresql` mit versionsabhängigem Datenpfad.
+
+Für einen [Versionswechsel](https://www.postgresql.org/docs/current/upgrading.html) zuerst Schreibzugriffe und Worker anhalten und ein aktuelles Backup prüfen. Den neuen Stand in einem separaten Projekt mit neuem Volume und passendem Mount testen. Den Export in die leere Datenbank einspielen, danach `migrate` für Rollen und Rechte ausführen. Geräteanzahl und öffentlichen VAPID-Schlüssel mit dem Ausgangsstand vergleichen. Erst danach umschalten. Den alten Datenbestand für den Rückweg behalten. Ein Image-Wechsel allein migriert die Daten nicht.
+
 Zum Beenden reicht `docker compose down`. **`docker compose down -v` löscht auch die Projektdaten.**
 
 </details>
