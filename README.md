@@ -192,7 +192,7 @@ Für externe Warnungen die HTTPS-Adresse eines Webhooks in `secrets/alerts` able
 
 ## Entwicklung und Tests
 
-Voraussetzung für die lokale Entwicklung ist **Node.js 24**. Der [Compose-Test auf GitHub](.github/workflows/compose.yml) läuft bei jedem Push und Pull Request.
+Voraussetzung für die lokale Entwicklung ist **Node.js 26**. Der [Compose-Test auf GitHub](.github/workflows/compose.yml) läuft bei jedem Push und Pull Request.
 
 <details>
 <summary><strong>Projekt bauen und Tests lokal ausführen</strong></summary>

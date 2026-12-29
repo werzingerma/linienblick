@@ -32,7 +32,7 @@ Unter **Mein Weg** lassen sich Hin- und Rückweg mit U-Bahn oder Straßenbahn sp
 
 ## Entwickeln
 
-Mit Node.js 24 im Ordner `frontend` ausführen.
+Mit Node.js 26 im Ordner `frontend` ausführen.
 
 ```sh
 npm ci
