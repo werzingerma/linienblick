@@ -1,0 +1,32 @@
+name: Uptime Kuma security
+on:
+  push:
+    branches: [main]
+    paths:
+      - compose.yaml
+      - .github/workflows/monitoring.yml
+      - .github/scripts/scan-images.sh
+  pull_request:
+    paths:
+      - compose.yaml
+      - .github/workflows/monitoring.yml
+      - .github/scripts/scan-images.sh
+  schedule:
+    - cron: '37 5 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  monitoring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Scan optional Uptime Kuma image
+        shell: bash
+        run: |
+          image=$(docker compose --profile monitoring config --images monitoring)
+          docker pull "$image"
+          bash .github/scripts/scan-images.sh "$image"
