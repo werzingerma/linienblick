@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import webpush from 'web-push';
+import { generateVAPIDKeys } from 'web-push';
 import { pool } from './db.ts';
 
 // Only the one-shot migration has access to the three credential volumes.
@@ -17,7 +17,7 @@ try {
       LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD '${secret}'`);
   }
   await db.query(readFileSync(new URL('../database/schema.sql', import.meta.url), 'utf8'));
-  const pair = webpush.generateVAPIDKeys();
+  const pair = generateVAPIDKeys();
   await db.query('INSERT INTO vapid_keys(public_key,private_key) VALUES($1,$2) ON CONFLICT DO NOTHING', [
     pair.publicKey, pair.privateKey,
   ]);

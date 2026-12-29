@@ -1,7 +1,7 @@
 const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const webpush = require('../../node_modules/web-push');
+const { generateVAPIDKeys } = require('web-push');
 (async () => {
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -52,7 +52,7 @@ const webpush = require('../../node_modules/web-push');
       if (u.pathname === '/')
         return route.fulfill({ path: path.resolve('../Linienblick-Netz.html'), contentType: 'text/html' });
       if (u.pathname === '/api/push/key')
-        return route.fulfill({ json: { publicKey: webpush.generateVAPIDKeys().publicKey } });
+        return route.fulfill({ json: { publicKey: generateVAPIDKeys().publicKey } });
       if (u.pathname === '/api/push/device') {
         calls.push([r.method(), r.headers().authorization, r.postDataJSON()]);
         return route.fulfill({ status: 204 });

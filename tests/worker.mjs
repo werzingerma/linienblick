@@ -1,7 +1,7 @@
 // Run from the worker image via stdin. Only synthetic stops and a fake push receiver are used.
 import { randomUUID, randomBytes, createECDH } from 'node:crypto';
 import assert from 'node:assert/strict';
-import webpush from 'web-push';
+import { setVapidDetails, generateRequestDetails } from 'web-push';
 import { cleanup } from './worker/cleanup.ts';
 import { check } from './worker/device.ts';
 import { pool, keys } from './backend/db.ts';
@@ -58,7 +58,7 @@ globalThis.fetch = async (target) => {
 };
 try {
   const { publicKey, privateKey } = await keys();
-  webpush.setVapidDetails('mailto:test@example.org', publicKey, privateKey);
+  setVapidDetails('mailto:test@example.org', publicKey, privateKey);
   const {
     rows: [device],
   } = await pool.query(
@@ -69,7 +69,7 @@ try {
   const messages = [];
   const run = () =>
     check(device, 'there', new AbortController().signal, async (sub, payload, opts) => {
-      const req = webpush.generateRequestDetails(sub, payload, opts);
+      const req = generateRequestDetails(sub, payload, opts);
       assert.ok(req.body.length > 0);
       assert.equal(req.headers.TTL, 120);
       messages.push(JSON.parse(payload));

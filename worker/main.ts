@@ -5,10 +5,10 @@ import { writeFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { pool, keys } from '../backend/db.ts';
 import { setFeedBase } from '../shared/train.js';
-import webpush from 'web-push';
+import { setVapidDetails } from 'web-push';
 
 const vapid = await keys();
-webpush.setVapidDetails(
+setVapidDetails(
   process.env.VAPID_SUBJECT || 'https://github.com/werzingerma',
   vapid.publicKey,
   vapid.privateKey,

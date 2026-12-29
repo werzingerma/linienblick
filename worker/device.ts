@@ -1,21 +1,21 @@
 import { pool } from '../backend/db.ts';
 import { restore } from '../backend/network.ts';
 import { fetchCommute } from '../shared/commute.js';
-import webpush from 'web-push';
+import { sendNotification, type PushSubscription } from 'web-push';
 import { activeWindow, decide } from './check.ts';
 import type { State } from './check.ts';
 export type Device = {
   owner_hash: string;
   revision: string;
   profiles: Record<string, { goal: string; until: number }>;
-  subscription: webpush.PushSubscription;
+  subscription: PushSubscription;
 };
 
 export async function check(
   device: Device,
   dir: string,
   signal: AbortSignal,
-  send = webpush.sendNotification.bind(webpush),
+  send = sendNotification,
 ) {
   const { owner_hash: id, revision, profiles } = device;
   const config = restore(profiles[dir]);
